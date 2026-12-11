@@ -8,7 +8,7 @@ from directory.views import (
     ProfessionalViewSet,
 )
 
-# The paths keep the names from thebest.ink, where businesses were tattoo studios,
+# The paths keep the names from TheBest.Ink, where businesses were tattoo studios,
 # professionals were artists and categories were styles.
 router = routers.DefaultRouter()
 router.register("studios", BusinessViewSet, basename="studio")

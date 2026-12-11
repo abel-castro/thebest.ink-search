@@ -20,11 +20,11 @@ barbers or physiotherapists work the same way.
 ## Where this comes from
 
 This code was part of the private repository of
-[thebest.ink](https://thebest.ink), a platform for tattoo artists. thebest.ink
+[TheBest.Ink](https://thebest.ink), a platform for tattoo artists. TheBest.Ink
 started as a public search engine for tattoo artists, and this pipeline filled
 that search engine with studios and artists.
 
-The project then changed its focus. thebest.ink is now a business tool for
+The project then changed its focus. TheBest.Ink is now a business tool for
 artists and studios, and the public search and the discovery of studios are not
 needed anymore. Instead of deleting the code, it was extracted into this
 repository and made open source, so that others can see how such a pipeline

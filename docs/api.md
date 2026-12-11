@@ -8,7 +8,7 @@ endpoints is at `/api/docs/`.
 
 ## Path names
 
-The paths keep the names they had in thebest.ink, because tattoo studios are
+The paths keep the names they had in TheBest.Ink, because tattoo studios are
 the main example. Each path serves the generic model for every trade:
 
 | Path | Model | Example for dentists |
