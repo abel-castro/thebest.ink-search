@@ -1,0 +1,1729 @@
+[
+  {
+    "model": "directory.place",
+    "pk": "61d13445-5f1b-44f6-8442-033fc0a490b1",
+    "fields": {
+      "name": "Eisenstadt",
+      "country_code": "AT",
+      "slug": "eisenstadt",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (16.525 47.8457)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8989dad4-f2c6-4526-8ab0-6530aa049206",
+    "fields": {
+      "name": "Andau",
+      "country_code": "AT",
+      "slug": "andau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (17.0333 47.7833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "bcb403f4-0a77-4327-a1ae-17124c8c5f11",
+    "fields": {
+      "name": "Bad Sauerbrunn",
+      "country_code": "AT",
+      "slug": "bad-sauerbrunn",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2371 47.7695)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8fff49c9-c8ab-4ce2-b4b9-5e206c07fb4d",
+    "fields": {
+      "name": "Bernstein",
+      "country_code": "AT",
+      "slug": "bernstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2604 47.4255)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "651eb6d3-37b4-4048-b026-f16a2b898e30",
+    "fields": {
+      "name": "Bruckneudorf",
+      "country_code": "AT",
+      "slug": "bruckneudorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.769 48.0122)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "cbea9514-370b-4c84-af84-7a98bbf50001",
+    "fields": {
+      "name": "Forchtenstein",
+      "country_code": "AT",
+      "slug": "forchtenstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.3386 47.722)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "4c292459-6e42-4378-b599-11787d6dbc3c",
+    "fields": {
+      "name": "Frauenkirchen",
+      "country_code": "AT",
+      "slug": "frauenkirchen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.9203 47.872)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "ce507b46-ece6-415a-b8a5-2e5e5b7870b9",
+    "fields": {
+      "name": "Großhöflein",
+      "country_code": "AT",
+      "slug": "grosshoeflein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5119 47.8294)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "94ba8802-7514-4570-9aac-bce0d837e7bd",
+    "fields": {
+      "name": "Großpetersdorf",
+      "country_code": "AT",
+      "slug": "grosspetersdorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.3274 47.1651)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "31c90cf1-356b-4938-817d-ccb69c7a2f05",
+    "fields": {
+      "name": "Hornstein",
+      "country_code": "AT",
+      "slug": "hornstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5044 47.8458)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e1c26428-f890-4874-9488-51474c086954",
+    "fields": {
+      "name": "Illmitz",
+      "country_code": "AT",
+      "slug": "illmitz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.7691 47.7437)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "f728943c-f5df-4cd8-9ab5-e60aaaa74f74",
+    "fields": {
+      "name": "Kittsee",
+      "country_code": "AT",
+      "slug": "kittsee",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (17.0703 48.092)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "03ea16de-d974-4b41-b9d0-c89011245a6c",
+    "fields": {
+      "name": "Lockenhaus",
+      "country_code": "AT",
+      "slug": "lockenhaus",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.433 47.426)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "d5b39003-f915-48ec-b985-87efa3eaf5ae",
+    "fields": {
+      "name": "Markt Allhau",
+      "country_code": "AT",
+      "slug": "markt-allhau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.1057 47.2512)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a3b305bc-75e6-436c-9a53-9f0fdb205504",
+    "fields": {
+      "name": "Marz",
+      "country_code": "AT",
+      "slug": "marz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.415 47.7353)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "06fe5615-730c-4533-a12d-fe296244afce",
+    "fields": {
+      "name": "Mattersburg",
+      "country_code": "AT",
+      "slug": "mattersburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.4017 47.7341)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1e1e2fe-d2b0-4265-b907-a17341aea8f2",
+    "fields": {
+      "name": "Mönchhof",
+      "country_code": "AT",
+      "slug": "moenchhof",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.915 47.9031)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c876cb96-0a8b-487b-9715-f7cce204923b",
+    "fields": {
+      "name": "Mörbisch am See",
+      "country_code": "AT",
+      "slug": "moerbisch-am-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.6769 47.7467)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "38e693a5-dac8-4c68-b4d8-6bcd6f7c4b97",
+    "fields": {
+      "name": "Neufeld an der Leitha",
+      "country_code": "AT",
+      "slug": "neufeld-an-der-leitha",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.369 47.8351)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "0ab792ff-d63a-4141-8e2c-614ae8cd918f",
+    "fields": {
+      "name": "Oberpullendorf",
+      "country_code": "AT",
+      "slug": "oberpullendorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5101 47.5037)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "9b9e2886-a251-42d0-9fa6-634aa1033b81",
+    "fields": {
+      "name": "Oberschützen",
+      "country_code": "AT",
+      "slug": "oberschuetzen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2012 47.3367)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a986bcdf-ff79-4b50-936c-96fd8030dcb2",
+    "fields": {
+      "name": "Oberwart",
+      "country_code": "AT",
+      "slug": "oberwart",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2 47.2872)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "eacd44af-7b26-46b1-a39a-ccab37870337",
+    "fields": {
+      "name": "Parndorf",
+      "country_code": "AT",
+      "slug": "parndorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.8637 48.0228)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "11dd0642-6a95-4e55-80d2-ed110d998813",
+    "fields": {
+      "name": "Pinkafeld",
+      "country_code": "AT",
+      "slug": "pinkafeld",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.1252 47.3625)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "4140cc19-0376-4660-8af3-6cdab4393a99",
+    "fields": {
+      "name": "Podersdorf am See",
+      "country_code": "AT",
+      "slug": "podersdorf-am-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.8331 47.8583)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a0f3dba8-6cfd-4cef-a714-07e921162669",
+    "fields": {
+      "name": "Pöttsching",
+      "country_code": "AT",
+      "slug": "poettsching",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.3643 47.8171)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "bb6071ab-2dd8-415c-a63f-4ad4dcd031c6",
+    "fields": {
+      "name": "Purbach am Neusiedler See",
+      "country_code": "AT",
+      "slug": "purbach-am-neusiedler-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.7 47.8667)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "98eb037e-81cb-4567-aa52-767c9799b4f8",
+    "fields": {
+      "name": "Rechnitz",
+      "country_code": "AT",
+      "slug": "rechnitz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.3145 47.2884)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5426e1f6-5125-4c31-b3bd-6a1368ea913a",
+    "fields": {
+      "name": "Rohrbach bei Mattersburg",
+      "country_code": "AT",
+      "slug": "rohrbach-bei-mattersburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.416 47.7208)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6a10f803-2376-446a-95af-3002b78c6e10",
+    "fields": {
+      "name": "Rudersdorf",
+      "country_code": "AT",
+      "slug": "rudersdorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.1331 47.04)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5853f310-ec22-4790-8942-952ce04b553e",
+    "fields": {
+      "name": "Rust",
+      "country_code": "AT",
+      "slug": "rust",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.6719 47.802)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6535415c-8f0a-4afb-8cb0-a2fe67a1a943",
+    "fields": {
+      "name": "Sankt Margarethen im Burgenland",
+      "country_code": "AT",
+      "slug": "sankt-margarethen-im-burgenland",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.6115 47.8112)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "641cf33c-4ef8-424c-be51-1d70b6f11b83",
+    "fields": {
+      "name": "Schattendorf",
+      "country_code": "AT",
+      "slug": "schattendorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5459 47.7358)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "b66ff4a7-544f-4322-93d9-f4c8853e3fb5",
+    "fields": {
+      "name": "Siegendorf",
+      "country_code": "AT",
+      "slug": "siegendorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5808 47.7858)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3654b3c1-371a-4ccc-873a-e7f7b3fe52f8",
+    "fields": {
+      "name": "Stadtschlaining",
+      "country_code": "AT",
+      "slug": "stadtschlaining",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2378 47.3231)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "d05101af-d443-4f6c-b2c9-143a56be5e3b",
+    "fields": {
+      "name": "Stegersbach",
+      "country_code": "AT",
+      "slug": "stegersbach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.0842 47.1653)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8631ca3c-ace7-4740-8605-ec421fb44155",
+    "fields": {
+      "name": "Steinbrunn",
+      "country_code": "AT",
+      "slug": "steinbrunn",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.4333 47.8167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "70924459-4767-42c1-9830-6b95317b543a",
+    "fields": {
+      "name": "Trausdorf an der Wulka",
+      "country_code": "AT",
+      "slug": "trausdorf-an-der-wulka",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.5333 47.7833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "fdd48bd2-8e1a-48b0-b375-ec1710235b20",
+    "fields": {
+      "name": "Althofen",
+      "country_code": "AT",
+      "slug": "althofen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.4506 46.9331)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "558dca5a-1e85-4156-8e28-3db6d75cf5fc",
+    "fields": {
+      "name": "Arnoldstein",
+      "country_code": "AT",
+      "slug": "arnoldstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.7074 46.5428)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "cbda5765-fa5b-4877-a7dc-a0dcf29c9761",
+    "fields": {
+      "name": "Bad Bleiberg",
+      "country_code": "AT",
+      "slug": "bad-bleiberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.6653 46.6234)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "eac1396b-bca0-4a49-8162-2e18643023b5",
+    "fields": {
+      "name": "Bad Sankt Leonhard im Lavanttal",
+      "country_code": "AT",
+      "slug": "bad-sankt-leonhard-im-lavanttal",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.7727 46.9436)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "127a9e48-d553-484e-8f83-c58cb56ed063",
+    "fields": {
+      "name": "Bleiburg",
+      "country_code": "AT",
+      "slug": "bleiburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.8042 46.5906)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "0365098c-aa95-43a3-85be-1dc0712bc894",
+    "fields": {
+      "name": "Brückl",
+      "country_code": "AT",
+      "slug": "brueckl",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.4651 46.812)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "dbc1ec4c-535d-47b0-80b1-8fea01a59681",
+    "fields": {
+      "name": "Ebenthal in Kärnten",
+      "country_code": "AT",
+      "slug": "ebenthal-in-kaernten",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.3581 46.5939)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "670464f1-d22b-4b4e-ab6e-254b3547bae4",
+    "fields": {
+      "name": "Eberndorf",
+      "country_code": "AT",
+      "slug": "eberndorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.5875 46.6058)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "0c576321-8432-44cb-b1b2-5991ff4018f4",
+    "fields": {
+      "name": "Eisenkappel-Vellach",
+      "country_code": "AT",
+      "slug": "eisenkappel-vellach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.5903 46.4981)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "140d23ee-e699-4f5b-810c-2a6c63658686",
+    "fields": {
+      "name": "Feistritz im Rosental",
+      "country_code": "AT",
+      "slug": "feistritz-im-rosental",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.1513 46.5247)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6cc1eb96-4c39-4706-be60-4c35c6a6a9b0",
+    "fields": {
+      "name": "Feistritz ob Bleiburg",
+      "country_code": "AT",
+      "slug": "feistritz-ob-bleiburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.7417 46.5808)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a8726d1a-d011-4ef1-b47f-4c364dd65fc4",
+    "fields": {
+      "name": "Feldkirchen in Kärnten",
+      "country_code": "AT",
+      "slug": "feldkirchen-in-kaernten",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.1 46.7226)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "773b7c68-7fcc-41d9-978d-c63c512e2911",
+    "fields": {
+      "name": "Ferlach",
+      "country_code": "AT",
+      "slug": "ferlach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.2994 46.5217)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3bd433ae-6372-4dbf-8c38-9094e4fb555f",
+    "fields": {
+      "name": "Ferndorf",
+      "country_code": "AT",
+      "slug": "ferndorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.692 46.7417)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8f410b1d-e70e-4e1f-861d-2bb45365f74c",
+    "fields": {
+      "name": "Finkenstein am Faaker See",
+      "country_code": "AT",
+      "slug": "finkenstein-am-faaker-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.9296 46.5651)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "702dc47b-c06f-4aa2-8c50-a3dc968ea672",
+    "fields": {
+      "name": "Frantschach-Sankt Gertraud",
+      "country_code": "AT",
+      "slug": "frantschach-sankt-gertraud",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.8534 46.8104)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "56f4d45b-8142-46bc-9da8-4bfa2264c4c4",
+    "fields": {
+      "name": "Frauenstein",
+      "country_code": "AT",
+      "slug": "frauenstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.3176 46.8175)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "ee87e70e-607a-401b-8b00-e527754a7e8b",
+    "fields": {
+      "name": "Gmünd in Kärnten",
+      "country_code": "AT",
+      "slug": "gmuend-in-kaernten",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.5333 46.91)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "dbbe91ac-21bc-42d6-8a8e-8bbbe0d8a1de",
+    "fields": {
+      "name": "Grafenstein",
+      "country_code": "AT",
+      "slug": "grafenstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.4992 46.6342)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8e3a54b1-55f8-49ae-94e2-0c5548a64a5c",
+    "fields": {
+      "name": "Griffen",
+      "country_code": "AT",
+      "slug": "griffen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.8235 46.742)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e7947cb0-b49a-40fa-a43f-b91977eb545f",
+    "fields": {
+      "name": "Himmelberg",
+      "country_code": "AT",
+      "slug": "himmelberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0398 46.7823)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "16f04bef-cd42-45d2-9809-de7561f81b8f",
+    "fields": {
+      "name": "Kirchbach",
+      "country_code": "AT",
+      "slug": "kirchbach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.1501 46.6461)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1d2e3f4-1111-4a1a-9a1a-111111111111",
+    "fields": {
+      "name": "Klagenfurt am Wörthersee",
+      "country_code": "AT",
+      "slug": "klagenfurt-am-woerthersee",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (14.305 46.6249)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3287a9e5-92dd-4406-9914-b05b6db440b0",
+    "fields": {
+      "name": "Kötschach-Mauthen",
+      "country_code": "AT",
+      "slug": "koetschach-mauthen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.9736 46.6417)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6d75700c-2548-4207-9ba7-a5e666173db8",
+    "fields": {
+      "name": "Köttmannsdorf",
+      "country_code": "AT",
+      "slug": "koettmannsdorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.2147 46.5475)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "af117c92-1cfc-49d1-8ba5-d49d66641f74",
+    "fields": {
+      "name": "Krumpendorf am Wörthersee",
+      "country_code": "AT",
+      "slug": "krumpendorf-am-woerthersee",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.2475 46.6231)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6d0be512-08a4-4bf1-b7b5-c385247399de",
+    "fields": {
+      "name": "Lavamünd",
+      "country_code": "AT",
+      "slug": "lavamuend",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.9444 46.6292)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "290cd31b-bcd1-42fc-af8f-02b56f9cea67",
+    "fields": {
+      "name": "Liebenfels",
+      "country_code": "AT",
+      "slug": "liebenfels",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.2706 46.7631)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "2198bd4d-f275-408c-95e7-1713b2985bde",
+    "fields": {
+      "name": "Lurnfeld",
+      "country_code": "AT",
+      "slug": "lurnfeld",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.3667 46.8333)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "bccba54c-e819-40f3-9c35-01028d6b6239",
+    "fields": {
+      "name": "Magdalensberg",
+      "country_code": "AT",
+      "slug": "magdalensberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.4658 46.7197)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "09866951-b227-456a-ac2b-7d4580a397f9",
+    "fields": {
+      "name": "Nötsch im Gailtal",
+      "country_code": "AT",
+      "slug": "noetsch-im-gailtal",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.6197 46.6056)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "345c4744-eb6d-4ebb-adc1-10bd2af4ce2c",
+    "fields": {
+      "name": "Paternion",
+      "country_code": "AT",
+      "slug": "paternion",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.6167 46.7333)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "93cf47a7-7c2d-4cd1-b597-7e98bf67cd57",
+    "fields": {
+      "name": "Poggersdorf",
+      "country_code": "AT",
+      "slug": "poggersdorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.5004 46.6806)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5671a32b-be3b-48ae-a35f-6e296f6b29c6",
+    "fields": {
+      "name": "Pörtschach am Wörther See",
+      "country_code": "AT",
+      "slug": "poertschach-am-woerther-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.1422 46.6372)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "2c715431-3def-4c3c-aa12-395eb2d98ce5",
+    "fields": {
+      "name": "Radenthein",
+      "country_code": "AT",
+      "slug": "radenthein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.7008 46.8092)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "09b2fe42-3448-4e4c-aba3-e4d14295019c",
+    "fields": {
+      "name": "Sankt Jakob im Rosental",
+      "country_code": "AT",
+      "slug": "sankt-jakob-im-rosental",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0839 46.5389)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "ce533c9e-a88a-49f6-9bc1-e1c870f461cb",
+    "fields": {
+      "name": "Sankt Kanzian am Klopeiner See",
+      "country_code": "AT",
+      "slug": "sankt-kanzian-am-klopeiner-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.5747 46.6053)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6e165944-4283-4f98-bff7-2f3793d277c8",
+    "fields": {
+      "name": "Schiefling am Wörthersee",
+      "country_code": "AT",
+      "slug": "schiefling-am-woerthersee",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.06 46.5867)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "1e360560-3ac0-44d4-a181-c081621700fb",
+    "fields": {
+      "name": "Spittal an der Drau",
+      "country_code": "AT",
+      "slug": "spittal-an-der-drau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.4958 46.7911)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "62093ecd-ab17-4701-9865-56aef1efc94f",
+    "fields": {
+      "name": "Straßburg",
+      "country_code": "AT",
+      "slug": "strassburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.3303 46.9017)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "4823e536-5600-4ee8-a91e-97f26e0a24e3",
+    "fields": {
+      "name": "Techelsberg am Wörther See",
+      "country_code": "AT",
+      "slug": "techelsberg-am-woerther-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0517 46.6467)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "bba01bdf-9c5b-4faa-91fe-253098119a8b",
+    "fields": {
+      "name": "Treffen am Ossiacher See",
+      "country_code": "AT",
+      "slug": "treffen-am-ossiacher-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.8958 46.6875)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "2eaa0da0-b3fb-4cc0-b40a-90cfe8c43a8f",
+    "fields": {
+      "name": "Velden am Wörther See",
+      "country_code": "AT",
+      "slug": "velden-am-woerther-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0453 46.6106)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "42fb1fcf-293b-4b06-ad84-5a9cbc9e09a4",
+    "fields": {
+      "name": "Villach",
+      "country_code": "AT",
+      "slug": "villach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.8558 46.6103)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e0ac53e0-7637-474c-a74b-79529a55c0c7",
+    "fields": {
+      "name": "Völkermarkt",
+      "country_code": "AT",
+      "slug": "voelkermarkt",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.6347 46.6625)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3928fa5c-00e5-42fc-84e6-080f78a793f4",
+    "fields": {
+      "name": "Weißenstein",
+      "country_code": "AT",
+      "slug": "weissenstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.7853 46.6681)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e3684863-167d-4dec-a141-5c5929a0b6e9",
+    "fields": {
+      "name": "Amstetten",
+      "country_code": "AT",
+      "slug": "amstetten",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.8728 48.1225)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e87ae69c-479f-4a72-8484-a513fefa1d79",
+    "fields": {
+      "name": "Baden",
+      "country_code": "AT",
+      "slug": "baden",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2308 48.0054)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "40997267-9692-4d3c-8e4d-97479e3c14d6",
+    "fields": {
+      "name": "Bruck an der Leitha",
+      "country_code": "AT",
+      "slug": "bruck-an-der-leitha",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.7667 48.0167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "d3c54a10-3af3-4278-8258-3db8500b73a8",
+    "fields": {
+      "name": "Gänserndorf",
+      "country_code": "AT",
+      "slug": "gaenserndorf",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.7222 48.3419)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "cb9202ae-7015-4ac0-81cc-697e8f78ab5a",
+    "fields": {
+      "name": "Gmünd",
+      "country_code": "AT",
+      "slug": "gmuend",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.9964 48.7681)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a8bb70ba-03eb-4bd7-af9d-16099eab4eac",
+    "fields": {
+      "name": "Hollabrunn",
+      "country_code": "AT",
+      "slug": "hollabrunn",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.0808 48.5622)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "59655e84-10b8-4cc5-8fcb-4cff7c1dd7b5",
+    "fields": {
+      "name": "Korneuburg",
+      "country_code": "AT",
+      "slug": "korneuburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.3315 48.3462)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c5731c31-af7e-46a7-9fa2-cca325440dd8",
+    "fields": {
+      "name": "Krems an der Donau",
+      "country_code": "AT",
+      "slug": "krems-an-der-donau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.6142 48.4103)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "859b27f2-7fc5-468e-9ec0-576238b76ac3",
+    "fields": {
+      "name": "Mödling",
+      "country_code": "AT",
+      "slug": "moedling",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.289 48.0868)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a92d2f6a-ee7e-4b50-a80e-b9482eeab53a",
+    "fields": {
+      "name": "Neunkirchen",
+      "country_code": "AT",
+      "slug": "neunkirchen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.0817 47.7214)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "70606f9a-3154-49b2-b516-cb836e632ad9",
+    "fields": {
+      "name": "Sankt Pölten",
+      "country_code": "AT",
+      "slug": "sankt-poelten",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (15.6267 48.2038)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c75a79f9-0d52-4edf-852b-01b2f4cc865c",
+    "fields": {
+      "name": "Scheibbs",
+      "country_code": "AT",
+      "slug": "scheibbs",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.1689 48.0117)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5dc88757-1ae0-4f2e-b8ad-451a20a05cd8",
+    "fields": {
+      "name": "Tulln an der Donau",
+      "country_code": "AT",
+      "slug": "tulln-an-der-donau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.0564 48.3319)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a1ec8ef3-fa52-4a8e-8f24-d1e4c83eb61d",
+    "fields": {
+      "name": "Waidhofen an der Thaya",
+      "country_code": "AT",
+      "slug": "waidhofen-an-der-thaya",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.2833 48.8167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "b2762cd6-99ec-43af-ad82-0220a45fa41c",
+    "fields": {
+      "name": "Wiener Neustadt",
+      "country_code": "AT",
+      "slug": "wiener-neustadt",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.2465 47.815)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "fc6362ee-a761-46dd-98e1-56ffca1b3db3",
+    "fields": {
+      "name": "Braunau am Inn",
+      "country_code": "AT",
+      "slug": "braunau-am-inn",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.0358 48.2567)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a87c0e2f-3d9a-4362-be70-8a57a2c8f7ce",
+    "fields": {
+      "name": "Eferding",
+      "country_code": "AT",
+      "slug": "eferding",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0214 48.3097)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e78d08d6-ed24-426a-a975-e952a6056c10",
+    "fields": {
+      "name": "Freistadt",
+      "country_code": "AT",
+      "slug": "freistadt",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.5047 48.5117)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "d417a32a-be4d-42c0-b59d-5bc1602dbe4f",
+    "fields": {
+      "name": "Gmunden",
+      "country_code": "AT",
+      "slug": "gmunden",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.799 47.9187)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "2855d812-a268-472d-a8f1-971db7f3213c",
+    "fields": {
+      "name": "Grieskirchen",
+      "country_code": "AT",
+      "slug": "grieskirchen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.8298 48.2336)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3da50665-c092-41ba-812b-2027d6f01c43",
+    "fields": {
+      "name": "Kirchdorf an der Krems",
+      "country_code": "AT",
+      "slug": "kirchdorf-an-der-krems",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.1228 47.9042)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1d2e3f4-4444-4a1a-9a1a-444444444444",
+    "fields": {
+      "name": "Linz",
+      "country_code": "AT",
+      "slug": "linz",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (14.2858 48.3064)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5fd17159-821b-4435-a3d1-90df90f89feb",
+    "fields": {
+      "name": "Perg",
+      "country_code": "AT",
+      "slug": "perg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.6347 48.2514)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "13ca6460-11c7-4508-b50d-221a0cbe9706",
+    "fields": {
+      "name": "Ried im Innkreis",
+      "country_code": "AT",
+      "slug": "ried-im-innkreis",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.4894 48.2114)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c27c5eb4-b5e6-4810-9a25-c3f03951ddaa",
+    "fields": {
+      "name": "Rohrbach-Berg",
+      "country_code": "AT",
+      "slug": "rohrbach-berg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.9888 48.5723)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "afc9408e-a9f1-46a1-85a9-bfea74c2c890",
+    "fields": {
+      "name": "Schärding",
+      "country_code": "AT",
+      "slug": "schaerding",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.4278 48.4514)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "05157b41-898c-455d-afcc-a3e1f7afba37",
+    "fields": {
+      "name": "Steyr",
+      "country_code": "AT",
+      "slug": "steyr",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.4213 48.0427)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "078f7d8b-cc2c-4576-bab1-db9a66b9e6c8",
+    "fields": {
+      "name": "Vöcklabruck",
+      "country_code": "AT",
+      "slug": "voecklabruck",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.6556 48.0085)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "23bc92d4-5202-4481-9b0b-b9dde10d05ae",
+    "fields": {
+      "name": "Wels",
+      "country_code": "AT",
+      "slug": "wels",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.0289 48.1654)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "d8f89f1b-5c92-4a6d-8f92-8c9edc1f9a01",
+    "fields": {
+      "name": "Salzburg",
+      "country_code": "AT",
+      "slug": "salzburg",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (13.045 47.8)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "e2cce4f0-2e8e-4fc5-98a1-1b9f4e86e8ab",
+    "fields": {
+      "name": "Hallein",
+      "country_code": "AT",
+      "slug": "hallein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.0973 47.6852)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "f42c105f-9364-43a9-af4d-1f9aee7cf18f",
+    "fields": {
+      "name": "Sankt Johann im Pongau",
+      "country_code": "AT",
+      "slug": "st-johann-im-pongau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.2 47.35)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a3e1d799-4b7a-4d1c-8c6a-3e5b3e3c3b01",
+    "fields": {
+      "name": "Bischofshofen",
+      "country_code": "AT",
+      "slug": "bischofshofen",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.2167 47.4167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5b1ab201-7a36-4a84-9f19-73b6868f5347",
+    "fields": {
+      "name": "Zell am See",
+      "country_code": "AT",
+      "slug": "zell-am-see",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.7985 47.3232)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6426b9f1-3c63-42d0-8e31-3c1a737a8f5d",
+    "fields": {
+      "name": "Seekirchen am Wallersee",
+      "country_code": "AT",
+      "slug": "seekirchen-am-wallersee",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.1283 47.8972)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "cf91fe4d-752e-45de-9bd0-031d2468ddc2",
+    "fields": {
+      "name": "Schwarzach im Pongau",
+      "country_code": "AT",
+      "slug": "schwarzach-im-pongau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.1542 47.3208)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "b7625f5f-4dbe-4fbc-af08-16a828c13f1b",
+    "fields": {
+      "name": "Saalfelden am Steinernen Meer",
+      "country_code": "AT",
+      "slug": "saalfelden-am-steinernen-meer",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.8489 47.4262)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c9a2e7e7-6d5e-4f1a-bd0e-2e4c1e7b7a02",
+    "fields": {
+      "name": "Oberndorf bei Salzburg",
+      "country_code": "AT",
+      "slug": "oberndorf-bei-salzburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.9478 47.9381)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1d2e3f4-2222-4a1a-9a1a-222222222222",
+    "fields": {
+      "name": "Graz",
+      "country_code": "AT",
+      "slug": "graz",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (15.4395 47.0708)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "ad79d3d5-dd38-43e0-a588-7a1972472ec0",
+    "fields": {
+      "name": "Leoben",
+      "country_code": "AT",
+      "slug": "leoben",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.0919 47.3769)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8f8347a1-eebe-4e45-9a69-1a6e27c86770",
+    "fields": {
+      "name": "Kapfenberg",
+      "country_code": "AT",
+      "slug": "kapfenberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.2892 47.4392)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "979325e0-2603-48bb-a0c5-ddb9c6ac9195",
+    "fields": {
+      "name": "Bruck an der Mur",
+      "country_code": "AT",
+      "slug": "bruck-an-der-mur",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.2833 47.4167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "a1d67f28-8ac2-41e1-a6a9-43896026d22e",
+    "fields": {
+      "name": "Knittelfeld",
+      "country_code": "AT",
+      "slug": "knittelfeld",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (14.8333 47.2167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "efe36016-a546-4fef-bc74-3945348635b8",
+    "fields": {
+      "name": "Voitsberg",
+      "country_code": "AT",
+      "slug": "voitsberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.1508 47.0489)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "dc273a81-1900-45b5-8c52-558a9a199326",
+    "fields": {
+      "name": "Deutschlandsberg",
+      "country_code": "AT",
+      "slug": "deutschlandsberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.2194 46.8158)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8679508a-538e-455d-95dd-e8740e3591fd",
+    "fields": {
+      "name": "Feldbach",
+      "country_code": "AT",
+      "slug": "feldbach",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.8875 46.9531)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "8ffa049f-7718-49af-b00f-414a6391a06f",
+    "fields": {
+      "name": "Weiz",
+      "country_code": "AT",
+      "slug": "weiz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.6167 47.2167)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "660ca3a0-75c3-4c53-a1e8-7fba705de27c",
+    "fields": {
+      "name": "Hartberg",
+      "country_code": "AT",
+      "slug": "hartberg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.9667 47.2833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "338cedb8-b120-4a67-b2a7-f239de108420",
+    "fields": {
+      "name": "Fürstenfeld",
+      "country_code": "AT",
+      "slug": "fuerstenfeld",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (16.0833 47.05)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "470586f4-77cb-435d-9d52-06f02c732fd3",
+    "fields": {
+      "name": "Schladming",
+      "country_code": "AT",
+      "slug": "schladming",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (13.6817 47.4181)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6eef9c4b-bece-424c-8ab7-76e01706a95a",
+    "fields": {
+      "name": "Bad Radkersburg",
+      "country_code": "AT",
+      "slug": "bad-radkersburg",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (15.9978 46.6886)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1d2e3f4-3333-4a1a-9a1a-333333333333",
+    "fields": {
+      "name": "Innsbruck",
+      "country_code": "AT",
+      "slug": "innsbruck",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (11.4041 47.2692)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "82904b5b-f063-410f-9683-d7999a288467",
+    "fields": {
+      "name": "Kufstein",
+      "country_code": "AT",
+      "slug": "kufstein",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.1667 47.5833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "3cff70b8-a1af-4219-acda-1cbd4764330d",
+    "fields": {
+      "name": "Schwaz",
+      "country_code": "AT",
+      "slug": "schwaz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (11.7036 47.3372)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "9af0134c-c845-48a4-8823-a1056748063d",
+    "fields": {
+      "name": "Lienz",
+      "country_code": "AT",
+      "slug": "lienz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.769 46.8309)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "5dd60e22-33d8-4d25-bfeb-e6c127107599",
+    "fields": {
+      "name": "Imst",
+      "country_code": "AT",
+      "slug": "imst",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (10.7394 47.2458)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "65b5551d-4072-4b4d-abad-bca0fa6a3681",
+    "fields": {
+      "name": "Kitzbühel",
+      "country_code": "AT",
+      "slug": "kitzbuehel",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.3972 47.4467)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "b50c1375-2a27-4e32-8d4c-da214c9d7a9e",
+    "fields": {
+      "name": "Reutte",
+      "country_code": "AT",
+      "slug": "reutte",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (10.7167 47.4833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "91320e4e-ca8a-4cd9-8441-86672e29c5b6",
+    "fields": {
+      "name": "Telfs",
+      "country_code": "AT",
+      "slug": "telfs",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (11.0719 47.3072)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "215e8d48-8e22-4d44-a8cb-138d5b56e8fc",
+    "fields": {
+      "name": "Hall in Tirol",
+      "country_code": "AT",
+      "slug": "hall-in-tirol",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (11.5069 47.2833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "9c2e78c4-a016-49a9-91c3-070170e97f49",
+    "fields": {
+      "name": "Wörgl",
+      "country_code": "AT",
+      "slug": "woergl",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (12.0667 47.4858)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "1fc5756d-1214-41b3-8d32-0b45f12636b5",
+    "fields": {
+      "name": "Zirl",
+      "country_code": "AT",
+      "slug": "zirl",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (11.2333 47.2647)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c284fbd5-099f-49bf-9d9a-177cde66f5cb",
+    "fields": {
+      "name": "Dornbirn",
+      "country_code": "AT",
+      "slug": "dornbirn",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.7417 47.4125)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "15629e64-4ac7-4e50-ac01-1f8171411a02",
+    "fields": {
+      "name": "Feldkirch",
+      "country_code": "AT",
+      "slug": "feldkirch",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6001 47.2331)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "96fe3432-6e3a-4f55-a9ec-309b7ddf8e89",
+    "fields": {
+      "name": "Bregenz",
+      "country_code": "AT",
+      "slug": "bregenz",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (9.7471 47.5046)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "60669ff0-4119-4a9c-8453-7be399f8a73f",
+    "fields": {
+      "name": "Bludenz",
+      "country_code": "AT",
+      "slug": "bludenz",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.8167 47.1545)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "6b1f36ed-1788-4eb2-b458-f9741e5db340",
+    "fields": {
+      "name": "Lustenau",
+      "country_code": "AT",
+      "slug": "lustenau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6583 47.4267)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "9ff65f44-62cb-4a54-9ca1-869ace31a0a9",
+    "fields": {
+      "name": "Hohenems",
+      "country_code": "AT",
+      "slug": "hohenems",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6833 47.3667)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "48eb8300-90b5-46b4-b0a3-a30db1a4d110",
+    "fields": {
+      "name": "Rankweil",
+      "country_code": "AT",
+      "slug": "rankweil",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6444 47.2756)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "304a12bc-6cf7-43d9-8382-4ba96b0b4b51",
+    "fields": {
+      "name": "Götzis",
+      "country_code": "AT",
+      "slug": "goetzis",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6361 47.3336)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "662511e9-9ab1-44ba-a45e-f707481ccc28",
+    "fields": {
+      "name": "Hard",
+      "country_code": "AT",
+      "slug": "hard",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.6833 47.4833)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "253659e7-b28a-4041-8f93-11d8701c83d0",
+    "fields": {
+      "name": "Lochau",
+      "country_code": "AT",
+      "slug": "lochau",
+      "is_featured": false,
+      "location": "SRID=4326;POINT (9.7333 47.5333)"
+    }
+  },
+  {
+    "model": "directory.place",
+    "pk": "c1d2e3f4-5555-4a1a-9a1a-555555555555",
+    "fields": {
+      "name": "Vienna",
+      "country_code": "AT",
+      "slug": "vienna",
+      "is_featured": true,
+      "location": "SRID=4326;POINT (16.3721 48.2085)"
+    }
+  }
+]

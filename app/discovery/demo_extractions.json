@@ -1,0 +1,61 @@
+{
+  "inkwell-tattoo.example": {
+    "email": "hello@inkwell-tattoo.example",
+    "about": "Inkwell Tattoo Collective is a private tattoo studio in the old town of Salzburg, founded in 2012. It works by appointment only and focuses on fine line and blackwork tattoos.",
+    "professionals": [
+      {
+        "first_name": "Mara",
+        "last_name": "Lindqvist",
+        "about": "Mara has been tattooing for 9 years. Her work is fine line, small botanical pieces and script.",
+        "email": "mara@inkwell-tattoo.example",
+        "instagram": "https://instagram.com/mara.lines.demo/",
+        "categories": ["Fine Line / Minimalist", "Script / Lettering"],
+        "active_since": 2017
+      },
+      {
+        "first_name": "Jonas",
+        "last_name": "Feldner",
+        "about": "Jonas has tattooed since 2015 and works in bold blackwork and geometric designs.",
+        "instagram": "https://instagram.com/jonas.black.demo/",
+        "categories": ["Blackwork", "Geometric"],
+        "active_since": 2015
+      }
+    ]
+  },
+  "black-pine.example": {
+    "about": "Black Pine Tattoo is a small tattoo studio in the Getreidegasse in Salzburg.",
+    "professionals": [
+      {
+        "first_name": "Lena",
+        "last_name": "Hofer",
+        "about": "Lena has been tattooing for more than 12 years. She focuses on realism and black and grey portraits.",
+        "email": "lena@black-pine.example",
+        "instagram": "https://instagram.com/blackpine.demo/",
+        "categories": ["Realism", "Black & Gray", "Portrait"],
+        "active_since": 2014
+      }
+    ]
+  },
+  "moenchsberg-dental.example": {
+    "email": "praxis@moenchsberg-dental.example",
+    "about": "Mönchsberg Dental is a dental practice at the foot of the Mönchsberg in Salzburg. It offers check-ups, implants and braces for the whole family.",
+    "professionals": [
+      {
+        "first_name": "Sofia",
+        "last_name": "Brandner",
+        "about": "Dr. Sofia Brandner has been a dentist since 2008 and specialises in implantology and oral surgery.",
+        "email": "brandner@moenchsberg-dental.example",
+        "categories": ["Implantology", "Oral Surgery"],
+        "active_since": 2008
+      },
+      {
+        "first_name": "Paul",
+        "last_name": "Eder",
+        "about": "Dr. Paul Eder is an orthodontist who has treated children and adults with braces and aligners since 2016.",
+        "email": "eder@moenchsberg-dental.example",
+        "categories": ["Orthodontics"],
+        "active_since": 2016
+      }
+    ]
+  }
+}

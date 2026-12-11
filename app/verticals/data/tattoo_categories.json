@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Abstract",
+    "slug": "abstract",
+    "description": "Non-figurative, artistic explorations with shapes, color splashes, and unconventional forms."
+  },
+  {
+    "name": "American Traditional (Old School)",
+    "slug": "american-traditional-old-school",
+    "description": "Bold black outlines, limited color palette (reds, greens, yellows), iconic motifs (anchors, roses, swallows)."
+  },
+  {
+    "name": "Biomech / Bioorganic",
+    "slug": "biomech-bioorganic",
+    "description": "Futuristic 'machine under the skin' designs blended with alien or organic tissue-like forms, mechanical meets biological."
+  },
+  {
+    "name": "Black & Gray",
+    "slug": "black-gray",
+    "description": "Shading-only work using black ink diluted to various grays for depth and contrast."
+  },
+  {
+    "name": "Blackwork",
+    "slug": "blackwork",
+    "description": "Large areas of solid black ink; may incorporate negative-space designs or bold shapes."
+  },
+  {
+    "name": "Chicano",
+    "slug": "chicano",
+    "description": "Fine-line black & gray work rooted in Southern California Mexican-American culture, often religious or cultural imagery."
+  },
+  {
+    "name": "Cover-Up",
+    "slug": "cover-up",
+    "description": "Tattoos designed to conceal or transform existing tattoos, often using darker colors, bold shapes, or creative compositions."
+  },
+  {
+    "name": "Dotwork",
+    "slug": "dotwork",
+    "description": "Images built entirely from dots (stippling), common in mandalas, sacred geometry, or portraiture."
+  },
+  {
+    "name": "Engraving",
+    "slug": "engraving",
+    "description": "Designs that mimic engravings, or woodcuts with fine lines and detailed hatching."
+  },
+  {
+    "name": "Fine Line / Minimalist",
+    "slug": "fine-line-minimalist",
+    "description": "Ultra-thin, precise lines and tiny, subtle designs, delicate and understated tattoos, often using minimalist aesthetics."
+  },
+  {
+    "name": "Geometric",
+    "slug": "geometric",
+    "description": "Clean shapes, symmetry, and patterns, often combined with dotwork or blackwork."
+  },
+  {
+    "name": "Ignorant Style",
+    "slug": "ignorant-style",
+    "description": "Deliberately naive, crude, or humorous designs, often cartoonish, doodle-like, or intentionally imperfect."
+  },
+  {
+    "name": "Japanese Traditional (Irezumi)",
+    "slug": "japanese-traditional-irezumi",
+    "description": "Large-scale, rich imagery (koi, dragons, cherry blossoms) with flowing compositions and subtle gradations."
+  },
+  {
+    "name": "Mandala / Ornamental",
+    "slug": "mandala-ornamental",
+    "description": "Circular, symmetrical patterns inspired by sacred geometry and decorative motifs."
+  },
+  {
+    "name": "Neo-Traditional",
+    "slug": "neo-traditional",
+    "description": "Builds on Traditional’s bold lines but with a wider color range, more detailed shading, and illustrative elements."
+  },
+  {
+    "name": "New School",
+    "slug": "new-school",
+    "description": "Exaggerated, cartoonish imagery with vibrant, neon-like colors and bold outlines."
+  },
+  {
+    "name": "Optical Illusion",
+    "slug": "optical-illusion",
+    "description": "Designs that trick the eye, 3D effects, impossible shapes, and negative-space illusions."
+  },
+  {
+    "name": "Portrait",
+    "slug": "portrait",
+    "description": "Realistic human or animal faces, usually in black & gray but sometimes in color."
+  },
+  {
+    "name": "Realism",
+    "slug": "realism",
+    "description": "Highly detailed, lifelike tattoos, portraits or scenes, done in black & gray or full color."
+  },
+  {
+    "name": "Scarification",
+    "slug": "scarification",
+    "description": "A body modification technique that involves cutting or branding the skin to create permanent patterns or designs. Not technically a tattoo, but often listed by studios."
+  },
+  {
+    "name": "Script / Lettering",
+    "slug": "script-lettering",
+    "description": "Customized fonts, calligraphy, or typography, name_ens, quotes, or passages."
+  },
+  {
+    "name": "Sketch / Whip-Shading",
+    "slug": "sketch-whip-shading",
+    "description": "Looks hand-drawn or rough-sketched, using shading that mimics pencil strokes or rapid whip shading."
+  },
+  {
+    "name": "Special Inks (White / UV)",
+    "slug": "special-inks",
+    "description": "Tattoos using special inks, white ink for subtle scar-like effects or fluorescent inks that glow under UV light."
+  },
+  {
+    "name": "Stick and Poke",
+    "slug": "stick-and-poke",
+    "description": "Hand-poked tattoos with simple lines and dots, often DIY aesthetic."
+  },
+  {
+    "name": "Surrealism",
+    "slug": "surrealism",
+    "description": "Dreamlike, often bizarre compositions mixing realistic and fantastical elements."
+  },
+  {
+    "name": "Trash Polka",
+    "slug": "trash-polka",
+    "description": "High-contrast black and red compositions with collage-like elements, text, and brushstroke effects."
+  },
+  {
+    "name": "Tribal",
+    "slug": "tribal",
+    "description": "Bold, black, abstract patterns rooted in various indigenous tattoo traditions (Polynesian, Maori, Micronesian)."
+  },
+  {
+    "name": "Watercolor",
+    "slug": "watercolor",
+    "description": "Soft, painterly washes of color that mimic watercolor paintings, often with minimal or no outlines."
+  }
+]

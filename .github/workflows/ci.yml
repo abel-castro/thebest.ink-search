@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: search
+          POSTGRES_USER: search
+          POSTGRES_PASSWORD: search
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U search"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DEBUG: "True"
+      DATABASE_URL: postgis://search:search@localhost:5433/search
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gdal-bin
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check app
+      - run: uv run ruff format --check app
+      - run: uv run python app/manage.py makemigrations --check --dry-run
+      - run: uv run pytest --create-db

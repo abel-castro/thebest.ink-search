@@ -1,0 +1,72 @@
+[
+  {
+    "matches": "tattoo",
+    "result": {
+      "name": "Inkwell Tattoo Collective",
+      "address": "Linzer Gasse 1, 5020 Salzburg, Austria",
+      "provider_id": "demo-inkwell",
+      "location": {"lat": 47.8027, "long": 13.0485}
+    },
+    "details": {
+      "website": "https://inkwell-tattoo.example/",
+      "phone": "+43 662 000001",
+      "country_code": "AT"
+    }
+  },
+  {
+    "matches": "tattoo",
+    "result": {
+      "name": "Black Pine Tattoo",
+      "address": "Getreidegasse 2, 5020 Salzburg, Austria",
+      "provider_id": "demo-black-pine",
+      "location": {"lat": 47.8001, "long": 13.0430}
+    },
+    "details": {
+      "website": "https://black-pine.example/",
+      "phone": "+43 662 000002",
+      "country_code": "AT"
+    }
+  },
+  {
+    "matches": "tattoo",
+    "result": {
+      "name": "Silver Ring Piercing",
+      "address": "Kaigasse 3, 5020 Salzburg, Austria",
+      "provider_id": "demo-silver-ring",
+      "location": {"lat": 47.7981, "long": 13.0477}
+    },
+    "details": {
+      "website": "https://silver-ring.example/",
+      "phone": "+43 662 000003",
+      "country_code": "AT"
+    }
+  },
+  {
+    "matches": "tattoo",
+    "result": {
+      "name": "Studio Without Website",
+      "address": "Ignaz-Harrer-Straße 4, 5020 Salzburg, Austria",
+      "provider_id": "demo-no-website",
+      "location": {"lat": 47.8105, "long": 13.0331}
+    },
+    "details": {
+      "website": "",
+      "phone": "+43 662 000004",
+      "country_code": "AT"
+    }
+  },
+  {
+    "matches": "dentist",
+    "result": {
+      "name": "Mönchsberg Dental",
+      "address": "Neutorstraße 5, 5020 Salzburg, Austria",
+      "provider_id": "demo-moenchsberg-dental",
+      "location": {"lat": 47.7972, "long": 13.0361}
+    },
+    "details": {
+      "website": "https://moenchsberg-dental.example/",
+      "phone": "+43 662 000005",
+      "country_code": "AT"
+    }
+  }
+]

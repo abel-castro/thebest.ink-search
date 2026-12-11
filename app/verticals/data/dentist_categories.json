@@ -1,0 +1,42 @@
+[
+  {
+    "name": "General Dentistry",
+    "slug": "general-dentistry",
+    "description": "Check-ups, fillings and preventive care."
+  },
+  {
+    "name": "Orthodontics",
+    "slug": "orthodontics",
+    "description": "Braces and aligners that correct the position of teeth."
+  },
+  {
+    "name": "Oral Surgery",
+    "slug": "oral-surgery",
+    "description": "Extractions, wisdom teeth and other surgical procedures."
+  },
+  {
+    "name": "Implantology",
+    "slug": "implantology",
+    "description": "Replacing missing teeth with dental implants."
+  },
+  {
+    "name": "Pediatric Dentistry",
+    "slug": "pediatric-dentistry",
+    "description": "Dental care for children."
+  },
+  {
+    "name": "Endodontics",
+    "slug": "endodontics",
+    "description": "Root canal treatment."
+  },
+  {
+    "name": "Periodontics",
+    "slug": "periodontics",
+    "description": "Treatment of the gums and the tissue that holds the teeth."
+  },
+  {
+    "name": "Cosmetic Dentistry",
+    "slug": "cosmetic-dentistry",
+    "description": "Whitening, veneers and other changes to how teeth look."
+  }
+]
