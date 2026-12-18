@@ -1,15 +1,15 @@
-# Adding your own trade
+# Add a business type
 
-A trade is called a "vertical" in the code. This example adds nail studios.
+This example shows how to find nail studios and the nail artists who work there.
 
-## 1. Describe the trade
+## 1. Define the business type
 
-Create `app/verticals/nail.py`:
+Create `app/business_types/nail.py` with the search terms and extraction rules for nail studios.
 
 ```python
-from verticals.base import Vertical
+from business_types.base import BusinessType
 
-NAIL = Vertical(
+NAIL = BusinessType(
     key="nail",
     business_label="nail studio",
     professional_label="nail artist",
@@ -22,8 +22,6 @@ NAIL = Vertical(
 )
 ```
 
-What each field is for:
-
 | Field | Used in | Tip |
 | --- | --- | --- |
 | `map_query` | step 1, the text sent to the map provider | Try the query in Google Maps by hand first and look at what comes back |
@@ -31,11 +29,11 @@ What each field is for:
 | `team_page_patterns` | step 3, finding the team page | Regular expressions, matched without case against the link text and address |
 | `extraction_notes` | the prompt | Say who to leave out. This is where most of the quality comes from |
 | `active_since_meaning` | the prompt | |
-| `categories_file` | categories | A JSON list in `app/verticals/data/` |
+| `categories_file` | categories | A JSON list in `app/business_types/data/` |
 
 ## 2. List the categories
 
-Create `app/verticals/data/nail_categories.json`:
+Save the specialties in `app/business_types/data/nail_categories.json`.
 
 ```json
 [
@@ -44,24 +42,28 @@ Create `app/verticals/data/nail_categories.json`:
 ]
 ```
 
-Slugs must be unique across all verticals.
+Slugs must be unique across all business types.
 
 ## 3. Register it
 
-Add it to `VERTICALS` in `app/verticals/__init__.py`:
+Import `NAIL` and add it to `BUSINESS_TYPES` in `app/business_types/__init__.py`.
 
 ```python
-from verticals.nail import NAIL
+from business_types.nail import NAIL
 
-VERTICALS = {vertical.key: vertical for vertical in (TATTOO, DENTIST, NAIL)}
+BUSINESS_TYPES = {
+    business_type.key: business_type for business_type in (TATTOO, DENTIST, NAIL)
+}
 ```
 
-The vertical is a choice on three model fields, so create a migration:
+`Business`, `Category` and `DiscoveryRun` use the registry to populate the
+choices for `business_type`. Create and apply the migrations, then load the
+new categories.
 
 ```sh
 uv run python app/manage.py makemigrations
 uv run python app/manage.py migrate
-uv run python app/manage.py load_vertical nail
+uv run python app/manage.py load_business_type nail
 ```
 
 ## 4. Try it
@@ -70,13 +72,12 @@ uv run python app/manage.py load_vertical nail
 uv run python app/manage.py run_discovery nail "Graz, Austria"
 ```
 
-Then read the logs of the run in the admin. Typical changes after the first
-run:
+Check the run logs in Django admin to see which rules need adjusting.
 
-- Many results are "Website does not match the vertical": add keywords.
-- Professionals are missing although the website lists them: the team page was
-  not found. Look at the link text on that website and add a pattern.
-- Wrong people are created: make `extraction_notes` more precise.
+- If relevant sites show "Website does not match the business type", add keywords.
+- If a site lists people the pipeline missed, check the team page link and
+  add a pattern that matches it.
+- If the model includes the wrong people, make `extraction_notes` more precise.
 
 The pipeline code does not need to change.
 

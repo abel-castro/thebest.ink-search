@@ -12,8 +12,14 @@ class ProfessionalInline(admin.TabularInline):
 
 @admin.register(Business)
 class BusinessAdmin(admin.ModelAdmin):
-    list_display = ["name", "vertical", "country_code", "visibility_status", "website"]
-    list_filter = ["vertical", "visibility_status", "country_code"]
+    list_display = [
+        "name",
+        "business_type",
+        "country_code",
+        "visibility_status",
+        "website",
+    ]
+    list_filter = ["business_type", "visibility_status", "country_code"]
     search_fields = ["name", "address", "website"]
     readonly_fields = ["provider_type", "provider_id", "created_at", "updated_at"]
     inlines = [ProfessionalInline]
@@ -31,7 +37,7 @@ class BusinessAdmin(admin.ModelAdmin):
 @admin.register(Professional)
 class ProfessionalAdmin(admin.ModelAdmin):
     list_display = ["full_name", "business", "visibility_status", "active_since"]
-    list_filter = ["visibility_status", "business__vertical"]
+    list_filter = ["visibility_status", "business__business_type"]
     search_fields = ["first_name", "last_name", "business__name"]
     filter_horizontal = ["categories"]
     autocomplete_fields = ["business"]
@@ -39,8 +45,8 @@ class ProfessionalAdmin(admin.ModelAdmin):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ["name", "vertical", "slug"]
-    list_filter = ["vertical"]
+    list_display = ["name", "business_type", "slug"]
+    list_filter = ["business_type"]
     search_fields = ["name"]
 
 

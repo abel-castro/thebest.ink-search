@@ -1,31 +1,32 @@
 import pytest
 
+from business_types import BUSINESS_TYPES, get_business_type
 from discovery.extraction import build_prompt
-from verticals import VERTICALS, get_vertical
 
 
-def test_every_vertical_has_categories_and_unique_slugs():
-    for vertical in VERTICALS.values():
-        slugs = [category.slug for category in vertical.categories()]
-        assert slugs, vertical.key
-        assert len(slugs) == len(set(slugs)), vertical.key
+def test_every_business_type_has_categories_and_unique_slugs():
+    for business_type in BUSINESS_TYPES.values():
+        slugs = [category.slug for category in business_type.categories()]
+        assert slugs, business_type.key
+        assert len(slugs) == len(set(slugs)), business_type.key
 
 
 def test_query_for_inserts_the_place():
     assert (
-        get_vertical("dentist").query_for("Graz, Austria") == "dentist in Graz, Austria"
+        get_business_type("dentist").query_for("Graz, Austria")
+        == "dentist in Graz, Austria"
     )
 
 
-def test_unknown_vertical():
-    with pytest.raises(ValueError, match="Known verticals"):
-        get_vertical("plumber")
+def test_unknown_business_type():
+    with pytest.raises(ValueError, match="Known business types"):
+        get_business_type("plumber")
 
 
-def test_prompt_uses_only_words_of_its_vertical():
+def test_prompt_uses_only_words_of_its_business_type():
     prompt = build_prompt(
         text="Website text",
-        vertical=get_vertical("dentist"),
+        business_type=get_business_type("dentist"),
         categories=["Orthodontics"],
         current_year=2026,
     )
@@ -51,7 +52,7 @@ def test_llm_extractor_returns_typed_data():
 
     data = extractor.extract(
         text="Ada does blackwork.",
-        vertical=get_vertical("tattoo"),
+        business_type=get_business_type("tattoo"),
         categories=["Blackwork"],
     )
 

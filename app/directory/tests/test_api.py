@@ -20,7 +20,9 @@ def directory(make_business, make_professional, tattoo_categories):
     salzburg = make_business("Salzburg Ink", country_code="AT")
     vienna = make_business("Vienna Ink", at=VIENNA, country_code="AT")
     hidden = make_business("Not Checked Yet", status=VisibilityStatus.DISCOVERED)
-    dental = make_business("Salzburg Dental", vertical="dentist", country_code="AT")
+    dental = make_business(
+        "Salzburg Dental", business_type="dentist", country_code="AT"
+    )
 
     make_professional(salzburg, "Ada", categories=[blackwork])
     make_professional(salzburg, "Ben", categories=[realism])
@@ -45,7 +47,7 @@ def test_business_list_shows_listed_businesses_only(api, directory):
 
 
 def test_business_list_filters(api, directory):
-    assert names(api.get("/api/studios/?vertical=dentist")) == ["Salzburg Dental"]
+    assert names(api.get("/api/studios/?business_type=dentist")) == ["Salzburg Dental"]
     assert names(api.get("/api/studios/?styles=realism")) == ["Salzburg Ink"]
     assert names(api.get("/api/studios/?country_code=de")) == []
 
@@ -55,6 +57,7 @@ def test_business_detail_lists_its_listed_professionals(api, directory):
 
     assert response.status_code == 200
     body = response.json()
+    assert body["business_type"] == "tattoo"
     assert [p["first_name"] for p in body["professionals"]] == ["Ada", "Ben"]
     assert body["location"] == {"lat": SALZBURG.lat, "long": SALZBURG.long}
     assert body["distance_km"] is None
@@ -78,7 +81,7 @@ def test_businesses_nearby_are_sorted_by_distance(api, directory):
 def test_businesses_nearby_with_radius_and_filters(api, directory):
     base = f"/api/studios/nearby/?lat={SALZBURG.lat}&long={SALZBURG.long}"
 
-    assert names(api.get(f"{base}&radius=10&vertical=tattoo")) == ["Salzburg Ink"]
+    assert names(api.get(f"{base}&radius=10&business_type=tattoo")) == ["Salzburg Ink"]
     assert names(api.get(f"{base}&radius=300&styles=blackwork")) == [
         "Salzburg Ink",
         "Vienna Ink",
@@ -92,6 +95,18 @@ def test_professionals_nearby(api, directory):
     response = api.get(f"{base}&radius=300&styles=blackwork")
     assert names(response, "first_name") == ["Cleo", "Ada"]
     assert response.json()["results"][1]["business"]["name"] == "Salzburg Ink"
+
+
+def test_professionals_nearby_filter_by_business_type(api, directory):
+    response = api.get(
+        "/api/artists/nearby/",
+        {"lat": SALZBURG.lat, "long": SALZBURG.long, "business_type": "tattoo"},
+    )
+
+    assert names(response, "first_name") == ["Ada", "Ben"]
+    artist = response.json()["results"][0]
+    assert artist["business"]["business_type"] == "tattoo"
+    assert artist["categories"][0]["business_type"] == "tattoo"
 
 
 def test_professional_list_hides_people_of_hidden_businesses(api, directory):
@@ -111,7 +126,7 @@ def test_professional_list_hides_people_of_hidden_businesses(api, directory):
         "lat=91&long=13",
         "lat=47.8&long=13&radius=0.5",
         "lat=47.8&long=13&radius=1000",
-        "lat=47.8&long=13&vertical=plumber",
+        "lat=47.8&long=13&business_type=plumber",
     ],
 )
 def test_nearby_rejects_bad_parameters(api, query):
@@ -119,10 +134,12 @@ def test_nearby_rejects_bad_parameters(api, query):
 
 
 def test_categories(api, tattoo_categories):
-    response = api.get("/api/styles/?vertical=tattoo")
+    Category.objects.create(business_type="dentist", name="Braces", slug="braces")
+    response = api.get("/api/styles/?business_type=tattoo")
 
     assert response.status_code == 200
     assert len(response.json()) == tattoo_categories.count()
+    assert all(item["business_type"] == "tattoo" for item in response.json())
 
 
 def test_place_search(api):

@@ -1,20 +1,20 @@
 from django.core.management.base import BaseCommand, CommandError
 
+from business_types import BUSINESS_TYPES
 from discovery.models import AnotherRunIsRunning, DiscoveryRun, RunStatus
-from verticals import VERTICALS
 
 
 class Command(BaseCommand):
     help = 'Run the discovery pipeline, for example: run_discovery tattoo "Salzburg, Austria"'
 
     def add_arguments(self, parser):
-        parser.add_argument("vertical", choices=sorted(VERTICALS))
+        parser.add_argument("business_type", choices=sorted(BUSINESS_TYPES))
         parser.add_argument(
             "place", help="City or region, for example 'Salzburg, Austria'."
         )
 
-    def handle(self, *args, vertical: str, place: str, **options):
-        run = DiscoveryRun.objects.create(vertical=vertical, place=place)
+    def handle(self, *args, business_type: str, place: str, **options):
+        run = DiscoveryRun.objects.create(business_type=business_type, place=place)
         try:
             run.start()
         except AnotherRunIsRunning as exc:

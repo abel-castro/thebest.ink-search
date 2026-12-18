@@ -18,8 +18,12 @@ from discovery.pipeline import country_code_from_address, run_pipeline
 pytestmark = pytest.mark.django_db
 
 
-def new_run(vertical="tattoo", place="Salzburg, Austria", status=RunStatus.RUNNING):
-    return DiscoveryRun.objects.create(vertical=vertical, place=place, status=status)
+def new_run(
+    business_type="tattoo", place="Salzburg, Austria", status=RunStatus.RUNNING
+):
+    return DiscoveryRun.objects.create(
+        business_type=business_type, place=place, status=status
+    )
 
 
 def results_by_business(run):
@@ -74,7 +78,7 @@ def test_second_run_does_not_create_the_same_businesses_again(demo_services):
     summary = run_pipeline(new_run(), demo_services)
 
     assert summary == {"found": 0, "with_website": 0, "listed": 0}
-    assert Business.objects.filter(vertical="tattoo").count() == 4
+    assert Business.objects.filter(business_type="tattoo").count() == 4
 
 
 def test_team_page_is_read_together_with_the_home_page(demo_services):

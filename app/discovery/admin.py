@@ -33,8 +33,8 @@ class DiscoveryRunResultInline(admin.TabularInline):
 
 @admin.register(DiscoveryRun)
 class DiscoveryRunAdmin(admin.ModelAdmin):
-    list_display = ["place", "vertical", "status", "created_at", "completed_at"]
-    list_filter = ["status", "vertical"]
+    list_display = ["place", "business_type", "status", "created_at", "completed_at"]
+    list_filter = ["status", "business_type"]
     readonly_fields = [
         "status",
         "task_id",

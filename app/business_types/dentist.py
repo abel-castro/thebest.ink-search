@@ -1,8 +1,8 @@
-from verticals.base import Vertical
+from business_types.base import BusinessType
 
 # A second trade, to show that the pipeline does not depend on tattoos.
 # It has not been tuned against real dental websites.
-DENTIST = Vertical(
+DENTIST = BusinessType(
     key="dentist",
     business_label="dental practice",
     professional_label="dentist",

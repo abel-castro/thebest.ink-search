@@ -18,7 +18,9 @@ the main example. Each path serves the generic model for every trade:
 | `/api/styles/` | `Category` | orthodontics |
 | `/api/places/search/` | `Place` | a town |
 
-Use `?vertical=dentist` to get only dentists.
+For example, `/api/artists/?business_type=dentist` lists professionals at
+dental practices. Both businesses and categories include a `business_type`
+field in the response.
 
 ## Lists and pagination
 
@@ -37,7 +39,7 @@ All business and professional endpoints accept these optional filters:
 
 | Parameter | Example | Meaning |
 | --- | --- | --- |
-| `vertical` | `tattoo` | only this trade |
+| `business_type` | `tattoo` | only businesses of this type and their professionals |
 | `country_code` | `AT` | ISO 3166-1 alpha-2 code of the business |
 | `styles` | `blackwork,realism` | people with at least one of these category slugs |
 
@@ -57,7 +59,7 @@ Businesses within `radius` kilometres of the point, nearest first. Each result
 has `distance_km`. `radius` is optional (default 30, from 1 to 300).
 
 ```sh
-curl "http://localhost:8000/api/studios/nearby/?lat=47.8&long=13.045&radius=5&vertical=tattoo"
+curl "http://localhost:8000/api/studios/nearby/?lat=47.8&long=13.045&radius=5&business_type=tattoo"
 ```
 
 ### `GET /api/artists/`
@@ -87,15 +89,15 @@ curl "http://localhost:8000/api/artists/nearby/?lat=47.8&long=13.045&radius=10&s
       "about": "Jonas has tattooed since 2015 and works in bold blackwork and geometric designs.",
       "instagram": "https://instagram.com/jonas.black.demo/",
       "active_since": 2015,
-      "categories": [{"name": "Blackwork", "slug": "blackwork", "vertical": "tattoo", "description": "..."}],
-      "business": {"name": "Inkwell Tattoo Collective", "slug": "inkwell-tattoo-collective", "location": {"lat": 47.8027, "long": 13.0485}, "...": "..."},
+      "categories": [{"name": "Blackwork", "slug": "blackwork", "business_type": "tattoo", "description": "..."}],
+      "business": {"name": "Inkwell Tattoo Collective", "slug": "inkwell-tattoo-collective", "business_type": "tattoo", "location": {"lat": 47.8027, "long": 13.0485}, "...": "..."},
       "distance_km": 0.4
     }
   ]
 }
 ```
 
-### `GET /api/styles/?vertical=`
+### `GET /api/styles/?business_type=`
 
 All categories, for example all tattoo styles. Not paginated.
 

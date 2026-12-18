@@ -1,6 +1,6 @@
-from verticals.base import Vertical
+from business_types.base import BusinessType
 
-TATTOO = Vertical(
+TATTOO = BusinessType(
     key="tattoo",
     business_label="tattoo studio",
     professional_label="tattoo artist",

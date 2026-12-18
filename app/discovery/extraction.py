@@ -8,7 +8,7 @@ from django.conf import settings
 from django.utils import timezone
 from pydantic import BaseModel, EmailStr
 
-from verticals import Vertical
+from business_types import BusinessType
 
 if TYPE_CHECKING:
     from pydantic_ai.models import Model
@@ -40,32 +40,32 @@ class BusinessData(BaseModel):
 
 class Extractor(Protocol):
     def extract(
-        self, *, text: str, vertical: Vertical, categories: list[str]
+        self, *, text: str, business_type: BusinessType, categories: list[str]
     ) -> BusinessData: ...
 
 
 def build_prompt(
-    *, text: str, vertical: Vertical, categories: list[str], current_year: int
+    *, text: str, business_type: BusinessType, categories: list[str], current_year: int
 ) -> str:
-    """The instructions for one website. Everything trade-specific comes from the vertical."""
+    """Build extraction instructions for the website using the selected business type."""
     category_list = ", ".join(categories) if categories else "(none)"
     return (
-        f"Extract {vertical.business_label} and {vertical.professional_label} data "
+        f"Extract {business_type.business_label} and {business_type.professional_label} data "
         "from the website text below.\n\n"
         f"Current year: {current_year}\n"
         f"Available categories: {category_list}\n\n"
         "BUSINESS:\n"
         "- email: only if the text states it.\n"
-        f"- about: a short description of the {vertical.business_label} in 1 to 3 "
+        f"- about: a short description of the {business_type.business_label} in 1 to 3 "
         "sentences, in English. Use facts about the business only, such as when it was "
         "founded and what it focuses on. Do not copy menu items, opening hours or "
         "legal notices. Write in the third person.\n\n"
-        f"PROFESSIONALS: return every {vertical.professional_label} who works there.\n"
-        f"{vertical.extraction_notes}\n"
+        f"PROFESSIONALS: return every {business_type.professional_label} who works there.\n"
+        f"{business_type.extraction_notes}\n"
         "For each one:\n"
         "- first_name, last_name, email, phone: only if the text states them.\n"
         "- instagram and facebook: full URLs like https://instagram.com/<handle>/.\n"
-        f"- active_since: {vertical.active_since_meaning}. If the text gives a "
+        f"- active_since: {business_type.active_since_meaning}. If the text gives a "
         f"duration such as '10 years', use {current_year} minus the duration.\n"
         "- categories: names from the available categories list that the text "
         "clearly mentions for this person. Leave out anything uncertain.\n"
@@ -93,11 +93,11 @@ class LLMExtractor:
         )
 
     def extract(
-        self, *, text: str, vertical: Vertical, categories: list[str]
+        self, *, text: str, business_type: BusinessType, categories: list[str]
     ) -> BusinessData:
         prompt = build_prompt(
             text=text,
-            vertical=vertical,
+            business_type=business_type,
             categories=categories,
             current_year=timezone.now().year,
         )
@@ -120,7 +120,7 @@ class DemoExtractor:
         self.answers = json.loads(answers_file.read_text())
 
     def extract(
-        self, *, text: str, vertical: Vertical, categories: list[str]
+        self, *, text: str, business_type: BusinessType, categories: list[str]
     ) -> BusinessData:
         for host, answer in self.answers.items():
             if host in text:

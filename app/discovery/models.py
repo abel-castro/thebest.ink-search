@@ -1,8 +1,8 @@
 from django.db import models, transaction
 from django.utils import timezone
 
+from business_types import business_type_choices
 from directory.models import Business, UUIDModel
-from verticals import vertical_choices
 
 
 class RunStatus(models.TextChoices):
@@ -17,7 +17,7 @@ class LogAction(models.TextChoices):
     DETAILS_FETCHED = "details_fetched", "Details fetched from the map provider"
     DETAILS_MISSING = "details_missing", "No website from the map provider"
     WEBSITE_ERROR = "website_error", "Website could not be read"
-    NOT_RELEVANT = "not_relevant", "Website does not match the vertical"
+    NOT_RELEVANT = "not_relevant", "Website does not match the business type"
     PROFESSIONAL_CREATED = "professional_created", "Professional created"
     PROFESSIONAL_SKIPPED = "professional_skipped", "Professional skipped"
     EXTRACTION_FAILED = "extraction_failed", "Extraction failed"
@@ -31,7 +31,7 @@ class ResultStatus(models.TextChoices):
     SKIPPED_ALREADY_LISTED = "skipped_already_listed", "Skipped, already listed"
     SKIPPED_OPTED_OUT = "skipped_opted_out", "Skipped, opted out"
     SKIPPED_REJECTED = "skipped_rejected", "Skipped, rejected before"
-    NOT_RELEVANT = "not_relevant", "Website does not match the vertical"
+    NOT_RELEVANT = "not_relevant", "Website does not match the business type"
     FAILED = "failed", "Failed"
 
 
@@ -47,9 +47,9 @@ class AnotherRunIsRunning(Exception):
 
 
 class DiscoveryRun(UUIDModel):
-    """One execution of the pipeline for one vertical and one place, for example tattoo in Salzburg."""
+    """A search for one business type in one place, such as tattoo studios in Salzburg."""
 
-    vertical = models.CharField(max_length=40, choices=vertical_choices())
+    business_type = models.CharField(max_length=40, choices=business_type_choices())
     place = models.CharField(
         max_length=255,
         help_text="City or region sent to the map provider, for example 'Salzburg, Austria'.",
@@ -67,7 +67,7 @@ class DiscoveryRun(UUIDModel):
         ordering = ("-created_at",)
 
     def __str__(self):
-        return f"{self.vertical} in {self.place} [{self.status}]"
+        return f"{self.business_type} in {self.place} [{self.status}]"
 
     def start(self) -> str:
         """Mark the run as running and queue the pipeline task. Returns the task id.

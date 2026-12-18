@@ -20,7 +20,9 @@ from directory.serializers import (
 from maps.interface import Coordinates
 
 FILTER_PARAMETERS = [
-    OpenApiParameter("vertical", str, description="For example 'tattoo' or 'dentist'."),
+    OpenApiParameter(
+        "business_type", str, description="For example 'tattoo' or 'dentist'."
+    ),
     OpenApiParameter(
         "country_code", str, description="ISO 3166-1 alpha-2 code, for example 'AT'."
     ),
@@ -56,8 +58,8 @@ class DirectoryViewSet(viewsets.ReadOnlyModelViewSet):
 
     def apply_filters(self, queryset, filters: dict):
         prefix = f"{self.business_path}__" if self.business_path else ""
-        if vertical := filters.get("vertical"):
-            queryset = queryset.filter(**{f"{prefix}vertical": vertical})
+        if business_type := filters.get("business_type"):
+            queryset = queryset.filter(**{f"{prefix}business_type": business_type})
         if country := filters.get("country_code"):
             queryset = queryset.filter(**{f"{prefix}country_code": country})
         if categories := filters.get("styles"):
@@ -146,7 +148,7 @@ class ProfessionalViewSet(DirectoryViewSet):
         return self.nearby_response(request)
 
 
-@extend_schema(parameters=[OpenApiParameter("vertical", str)])
+@extend_schema(parameters=[OpenApiParameter("business_type", str)])
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = CategorySerializer
     lookup_field = "slug"
@@ -154,8 +156,8 @@ class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         queryset = Category.objects.all()
-        if vertical := self.request.query_params.get("vertical"):
-            queryset = queryset.filter(vertical=vertical)
+        if business_type := self.request.query_params.get("business_type"):
+            queryset = queryset.filter(business_type=business_type)
         return queryset
 
 

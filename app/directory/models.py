@@ -7,7 +7,7 @@ from django.contrib.gis.measure import D
 from django.db import models
 from django.utils.text import slugify
 
-from verticals import vertical_choices
+from business_types import business_type_choices
 
 
 class UUIDModel(models.Model):
@@ -41,17 +41,17 @@ def unique_slug(model: type[models.Model], value: str, exclude_pk=None) -> str:
 class Category(UUIDModel):
     """Something a professional specialises in, for example a tattoo style."""
 
-    vertical = models.CharField(max_length=40, choices=vertical_choices())
+    business_type = models.CharField(max_length=40, choices=business_type_choices())
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
 
     class Meta:
-        ordering = ("vertical", "name")
+        ordering = ("business_type", "name")
         verbose_name_plural = "categories"
         constraints = [
             models.UniqueConstraint(
-                fields=["vertical", "name"], name="unique_category_name"
+                fields=["business_type", "name"], name="unique_category_name"
             )
         ]
 
@@ -77,8 +77,8 @@ class BusinessQuerySet(models.QuerySet):
 class Business(UUIDModel):
     """A place found on the map, for example a tattoo studio or a dental practice."""
 
-    vertical = models.CharField(
-        max_length=40, choices=vertical_choices(), db_index=True
+    business_type = models.CharField(
+        max_length=40, choices=business_type_choices(), db_index=True
     )
     name = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, blank=True)

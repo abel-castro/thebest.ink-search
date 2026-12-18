@@ -33,7 +33,7 @@ A `rejected` or `opted_out` business is never changed by a later run.
 
 ## Step 1: find businesses
 
-`find_businesses` sends `vertical.query_for(place)`, for example "tattoo studio
+`find_businesses` sends `business_type.query_for(place)`, for example "tattoo studio
 in Salzburg, Austria", to the map provider. The Google provider uses the Places
 API "Text Search", which returns up to 20 results per page and up to 3 pages.
 
@@ -70,23 +70,23 @@ A business without a website cannot go through step 3 and stays `discovered`.
 4. **Bot protection check.** A page that says "verifying you are human" is not
    the website, so the business is marked as failed.
 5. **Keyword check.** The text must contain one of
-   `vertical.relevance_keywords`. A text search for "tattoo studio" also returns
+   `business_type.relevance_keywords`. A text search for "tattoo studio" also returns
    piercing studios, barbers and shops. These are set to `rejected`, so no
    model call is spent on them now or in a later run.
 6. **Team page.** Home pages often show only the business. `find_team_page_url`
    looks for a link on the same site whose text or address matches
-   `vertical.team_page_patterns` ("team", "artists", "Künstler", ...). Its text
+   `business_type.team_page_patterns` ("team", "artists", "Künstler", ...). Its text
    is added to the home page text.
-7. **Extraction.** The extractor gets the text, the vertical and the category
-   names of the vertical. `LLMExtractor` builds the prompt with
+7. **Extraction.** The extractor gets the website text, the business type
+   and its category names. `LLMExtractor` builds the prompt with
    `build_prompt` and asks the model for a `BusinessData` object. pydantic-ai
    checks the answer against the pydantic model and asks again when it does not
    fit, so the pipeline always receives typed data.
 8. **Store.** The business gets its description and email. A professional is
    created for each person with a name and at least one way to contact them
    (email, Instagram or phone), unless the business already has a person with
-   that name. Category names from the model are matched to `Category` rows of
-   the vertical. Invalid email addresses are dropped.
+   that name. The pipeline matches category names from the model to
+   `Category` rows for the same business type. Invalid email addresses are dropped.
 
 The result of each business is stored as a `DiscoveryRunResult`.
 
@@ -103,7 +103,7 @@ The prompt has three parts:
 
 - a system prompt that says to extract only what the text states;
 - the rules for the business and for each person, the same for every trade;
-- the trade-specific notes from `vertical.extraction_notes`. For tattoo studios
+- the trade-specific notes from `business_type.extraction_notes`. For tattoo studios
   these say to leave out guest artists, because a guest works at the studio for
   a few days only. For dental practices they say to leave out assistants and
   reception staff.

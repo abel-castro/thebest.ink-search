@@ -2,14 +2,14 @@ from django.conf import settings
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from business_types import business_type_choices
 from directory.models import Business, Category, Place, Professional
-from verticals import vertical_choices
 
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ["name", "slug", "description", "vertical"]
+        fields = ["name", "slug", "description", "business_type"]
 
 
 class CoordinatesSerializer(serializers.Serializer):
@@ -28,7 +28,14 @@ class BusinessSummarySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Business
-        fields = ["name", "slug", "vertical", "address", "country_code", "location"]
+        fields = [
+            "name",
+            "slug",
+            "business_type",
+            "address",
+            "country_code",
+            "location",
+        ]
 
 
 class ProfessionalSerializer(serializers.ModelSerializer):
@@ -75,7 +82,7 @@ class BusinessSerializer(serializers.ModelSerializer):
         fields = [
             "name",
             "slug",
-            "vertical",
+            "business_type",
             "address",
             "country_code",
             "location",
@@ -112,7 +119,9 @@ class PlaceSerializer(serializers.ModelSerializer):
 class DirectoryFilterSerializer(serializers.Serializer):
     """Query parameters shared by the list endpoints."""
 
-    vertical = serializers.ChoiceField(choices=vertical_choices(), required=False)
+    business_type = serializers.ChoiceField(
+        choices=business_type_choices(), required=False
+    )
     country_code = serializers.CharField(min_length=2, max_length=2, required=False)
     styles = serializers.CharField(
         required=False, help_text="Comma separated category slugs. Matches any of them."

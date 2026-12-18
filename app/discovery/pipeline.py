@@ -1,6 +1,6 @@
 """The four steps of a discovery run.
 
-1. find_businesses: ask the map provider for businesses of the vertical in the place.
+1. find_businesses: search the map for the chosen business type and place.
 2. fetch_details: ask the map provider for the website, phone and country of each one.
 3. extract_professionals: read each website and let a language model return the
    business description and the people who work there.
@@ -18,6 +18,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import IntegrityError, transaction
 
+from business_types import BusinessType, get_business_type
 from directory.models import Business, Category, Professional, VisibilityStatus
 from discovery.extraction import BusinessData, Extractor, ProfessionalData
 from discovery.models import (
@@ -36,7 +37,6 @@ from scraping.text import (
     html_to_text,
     is_social_media_url,
 )
-from verticals import Vertical, get_vertical
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +51,10 @@ class PipelineServices:
 
 
 def run_pipeline(run: DiscoveryRun, services: PipelineServices) -> dict[str, int]:
-    vertical = get_vertical(run.vertical)
-    businesses = find_businesses(run, vertical, services.maps)
+    business_type = get_business_type(run.business_type)
+    businesses = find_businesses(run, business_type, services.maps)
     with_website = fetch_details(run, businesses, services.maps)
-    results = extract_professionals(run, vertical, with_website, services)
+    results = extract_professionals(run, business_type, with_website, services)
     listed = publish(run, results)
     return {
         "found": len(businesses),
@@ -64,11 +64,11 @@ def run_pipeline(run: DiscoveryRun, services: PipelineServices) -> dict[str, int
 
 
 def find_businesses(
-    run: DiscoveryRun, vertical: Vertical, maps: MapsProvider
+    run: DiscoveryRun, business_type: BusinessType, maps: MapsProvider
 ) -> list[Business]:
     """Step 1. Returns only the businesses that are new in the database."""
     created: list[Business] = []
-    for place in maps.search(vertical.query_for(run.place)):
+    for place in maps.search(business_type.query_for(run.place)):
         if not place.provider_id or place.location is None:
             continue
         try:
@@ -83,7 +83,7 @@ def find_businesses(
         try:
             with transaction.atomic():
                 business = Business.objects.create(
-                    vertical=vertical.key,
+                    business_type=business_type.key,
                     name=place.name,
                     address=place.address,
                     country_code=country_code_from_address(place.address) or "",
@@ -127,18 +127,20 @@ def fetch_details(
 
 def extract_professionals(
     run: DiscoveryRun,
-    vertical: Vertical,
+    business_type: BusinessType,
     businesses: list[Business],
     services: PipelineServices,
 ) -> list[DiscoveryRunResult]:
     """Step 3. Returns one result per business."""
     categories = list(
-        Category.objects.filter(vertical=vertical.key).values_list("name", flat=True)
+        Category.objects.filter(business_type=business_type.key).values_list(
+            "name", flat=True
+        )
     )
     results = []
     for business in businesses:
         business.refresh_from_db()
-        status = _process_business(run, vertical, business, categories, services)
+        status = _process_business(run, business_type, business, categories, services)
         results.append(
             DiscoveryRunResult.objects.create(run=run, business=business, status=status)
         )
@@ -147,7 +149,7 @@ def extract_professionals(
 
 def _process_business(
     run: DiscoveryRun,
-    vertical: Vertical,
+    business_type: BusinessType,
     business: Business,
     categories: list[str],
     services: PipelineServices,
@@ -176,18 +178,18 @@ def _process_business(
         run.log(business, LogAction.WEBSITE_ERROR, "Empty page or bot protection page.")
         return ResultStatus.FAILED
 
-    if not contains_any_keyword(text, vertical.relevance_keywords):
+    if not contains_any_keyword(text, business_type.relevance_keywords):
         business.visibility_status = VisibilityStatus.REJECTED
         business.save(update_fields=["visibility_status", "updated_at"])
         run.log(
             business,
             LogAction.NOT_RELEVANT,
-            "No keyword of the vertical on the home page.",
+            "The home page contains no keywords for this business type.",
         )
         return ResultStatus.NOT_RELEVANT
 
     team_url = find_team_page_url(
-        home.html, business.website, vertical.team_page_patterns
+        home.html, business.website, business_type.team_page_patterns
     )
     if team_url:
         team = services.fetcher.fetch(team_url)
@@ -196,7 +198,7 @@ def _process_business(
 
     try:
         data = services.extractor.extract(
-            text=text, vertical=vertical, categories=categories
+            text=text, business_type=business_type, categories=categories
         )
     except Exception as exc:
         logger.exception("Extraction failed for %s", business)
@@ -258,7 +260,9 @@ def _create_professional(
         active_since=person.active_since,
     )
     professional.categories.set(
-        Category.objects.filter(vertical=business.vertical, name__in=person.categories)
+        Category.objects.filter(
+            business_type=business.business_type, name__in=person.categories
+        )
     )
     run.log(business, LogAction.PROFESSIONAL_CREATED, name)
     return True

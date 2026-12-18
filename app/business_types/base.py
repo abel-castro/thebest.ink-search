@@ -14,12 +14,11 @@ class CategorySeed(BaseModel):
     description: str = ""
 
 
-class Vertical(BaseModel):
+class BusinessType(BaseModel):
     """Everything the pipeline needs to know about one kind of business.
 
-    The pipeline code never mentions tattoos. All words that are specific to
-    one trade live in an instance of this class, so a new trade is a new file
-    in this package and nothing else.
+    Each business type supplies the search terms, website checks and
+    extraction instructions for the shared pipeline.
     """
 
     key: str

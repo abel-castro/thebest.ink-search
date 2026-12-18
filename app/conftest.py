@@ -36,8 +36,8 @@ def demo_services() -> PipelineServices:
 def tattoo_categories(db):
     from django.core.management import call_command
 
-    call_command("load_vertical", "tattoo", stdout=None)
-    return Category.objects.filter(vertical="tattoo")
+    call_command("load_business_type", "tattoo", stdout=None)
+    return Category.objects.filter(business_type="tattoo")
 
 
 SALZBURG = Coordinates(lat=47.8, long=13.045)
@@ -49,14 +49,14 @@ def make_business(db):
     def make(
         name="Studio",
         *,
-        vertical="tattoo",
+        business_type="tattoo",
         at=SALZBURG,
         status=VisibilityStatus.LISTED,
         **fields,
     ):
         return Business.objects.create(
             name=name,
-            vertical=vertical,
+            business_type=business_type,
             location=at.to_point(),
             visibility_status=status,
             **fields,

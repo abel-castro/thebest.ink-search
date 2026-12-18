@@ -11,19 +11,20 @@ searchable through a read-only API.
 
 ## Choose a business type
 
-To build a directory, choose a **business type** and a **place**. The code
-calls the business type a `vertical`. Each type defines what to search for,
-how to find the team page and which people to include.
+To build a directory, choose a **business type** and a **place**. Each
+business type defines what to search for, how to find the team page and
+which people to include.
 
 | Business type | Map search | People to include | Example specialty |
 | --- | --- | --- | --- |
-| [`tattoo`](app/verticals/tattoo.py) | tattoo studio in Salzburg, Austria | Resident tattoo artists | Blackwork |
-| [`dentist`](app/verticals/dentist.py) | dentist in Salzburg, Austria | Dentists and orthodontists | Orthodontics |
+| [`tattoo`](app/business_types/tattoo.py) | tattoo studio in Salzburg, Austria | Resident tattoo artists | Blackwork |
+| [`dentist`](app/business_types/dentist.py) | dentist in Salzburg, Austria | Dentists and orthodontists | Orthodontics |
 
-The code calls each specialty a `Category`. For example, `load_vertical tattoo`
-loads tattoo styles. `run_discovery` finds studios and matches artists to styles.
+The code calls each specialty a `Category`. Run `load_business_type tattoo`
+to load tattoo styles. Then `run_discovery` finds studios and matches artists
+to those styles.
 
-To support another business type, follow the [guide to adding nail studios](docs/new-vertical.md).
+To support another business type, follow the [guide to adding nail studios](docs/new-business-type.md).
 
 ## Run the demo without API keys
 
@@ -58,7 +59,7 @@ Run `docker compose up` to start PostGIS, Redis, Django and a Celery worker.
 Once Django is serving requests, run these commands in a second terminal.
 
 ```sh
-docker compose exec web python app/manage.py load_vertical tattoo
+docker compose exec web python app/manage.py load_business_type tattoo
 docker compose exec web python app/manage.py loaddata places_austria
 docker compose exec web python app/manage.py run_discovery tattoo "Salzburg, Austria"
 ```
@@ -81,7 +82,7 @@ Install Python 3.13 or newer, [uv](https://docs.astral.sh/uv/), GDAL and GEOS.
 docker compose up -d db
 uv sync
 uv run python app/manage.py migrate
-uv run python app/manage.py load_vertical tattoo
+uv run python app/manage.py load_business_type tattoo
 uv run python app/manage.py loaddata places_austria
 uv run python app/manage.py run_discovery tattoo "Salzburg, Austria"
 uv run python app/manage.py runserver
@@ -98,12 +99,12 @@ page. Studio Without Website has no site to read. Both stay out of search.
 Connection errors for `.example` addresses are expected. The app tries each
 URL before loading the local copy.
 
-[Search for blackwork artists within 5 km of central Salzburg](http://localhost:8000/api/artists/nearby/?lat=47.8&long=13.045&radius=5&vertical=tattoo&styles=blackwork).
+[Search for blackwork artists within 5 km of central Salzburg](http://localhost:8000/api/artists/nearby/?lat=47.8&long=13.045&radius=5&business_type=tattoo&styles=blackwork).
 You should get **one match**. Remove `&styles=blackwork` to see all three artists.
 
 The API uses the original tattoo directory's names. `/api/artists/` lists
-professionals of any business type. The `vertical` filter selects the business
-type and `styles` narrows the results by specialty.
+professionals of any business type. Use `business_type=tattoo` to see only
+tattoo artists and `styles=blackwork` to narrow the results by specialty.
 
 Try other searches in the [interactive API docs](http://localhost:8000/api/docs/)
 or see the [API reference](docs/api.md) for all endpoints and filters.
@@ -155,11 +156,11 @@ With Google Maps and a live model configured, run the following commands
 in a second terminal while Django is running.
 
 ```sh
-uv run python app/manage.py load_vertical tattoo
+uv run python app/manage.py load_business_type tattoo
 uv run python app/manage.py run_discovery tattoo "Neumarkt am Wallersee, Austria"
 ```
 
-Once the run finishes, [search for tattoo artists within 5 km of Neumarkt am Wallersee](http://localhost:8000/api/artists/nearby/?lat=47.9453&long=13.2247&radius=5&vertical=tattoo).
+Once the run finishes, [search for tattoo artists within 5 km of Neumarkt am Wallersee](http://localhost:8000/api/artists/nearby/?lat=47.9453&long=13.2247&radius=5&business_type=tattoo).
 You should see **Simone Benedikt** among the results. Live results depend
 on which studios Google Maps returns and what their websites list.
 
@@ -197,7 +198,7 @@ business and its people from the API and keeps later runs from adding it back.
 
 | Directory | What it does |
 | --- | --- |
-| [`app/verticals/`](app/verticals/) | Defines the search terms, website checks, model instructions and specialties for each business type |
+| [`app/business_types/`](app/business_types/) | Defines the search terms, website checks, model instructions and specialties for each business type |
 | [`app/maps/`](app/maps/) | Searches Google Maps or the demo data |
 | [`app/scraping/`](app/scraping/) | Fetches pages, finds team links and converts HTML to text |
 | [`app/discovery/`](app/discovery/) | Runs the four steps, calls the model and records results |
