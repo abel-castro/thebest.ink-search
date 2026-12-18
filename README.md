@@ -1,105 +1,84 @@
 # thebest.ink-search
 
-A Django project that builds a directory of local businesses and the people who
-work there, with no manual data entry:
+This Django project builds a searchable directory of local businesses and
+the people who work there.
 
-1. It asks a map provider (Google Maps) for businesses of one trade in one place,
-   for example "tattoo studio in Salzburg, Austria".
-2. It asks the map provider for the website of each business.
-3. It reads each website and lets a language model return structured data: a
-   short description of the business, and the name, contact data and
-   specialities of each person who works there.
-4. It stores the result in PostGIS and serves it through a public, read-only
-   search API ("tattoo artists who do blackwork within 10 km of me").
+**Which tattoo artists do blackwork within 5 km of central Salzburg?**
+To answer that question, the app finds studios on Google Maps. A language
+model reads their websites to identify each artist, their contact details
+and their styles. The app stores the results in PostGIS and makes them
+searchable through a read-only API.
 
-The example trade is tattoo studios and tattoo artists. The pipeline itself does
-not know about tattoos: everything specific to a trade lives in one small file.
-A second example, dental practices, is included to show this. Nail studios,
-barbers or physiotherapists work the same way.
+## Choose a business type
 
-## Where this comes from
+To build a directory, choose a **business type** and a **place**. The code
+calls the business type a `vertical`. Each type defines what to search for,
+how to find the team page and which people to include.
 
-This code was part of the private repository of
-[TheBest.Ink](https://thebest.ink), a platform for tattoo artists. TheBest.Ink
-started as a public search engine for tattoo artists, and this pipeline filled
-that search engine with studios and artists.
+| Business type | Map search | People to include | Example specialty |
+| --- | --- | --- | --- |
+| [`tattoo`](app/verticals/tattoo.py) | tattoo studio in Salzburg, Austria | Resident tattoo artists | Blackwork |
+| [`dentist`](app/verticals/dentist.py) | dentist in Salzburg, Austria | Dentists and orthodontists | Orthodontics |
 
-The project then changed its focus. TheBest.Ink is now a business tool for
-artists and studios, and the public search and the discovery of studios are not
-needed anymore. Instead of deleting the code, it was extracted into this
-repository and made open source, so that others can see how such a pipeline
-works and use it for their own ideas.
+The code calls each specialty a `Category`. For example, `load_vertical tattoo`
+loads tattoo styles. `run_discovery` finds studios and matches artists to styles.
 
-Compared with the private code, this version:
+To support another business type, follow the [guide to adding nail studios](docs/new-vertical.md).
 
-- uses generic names (`Business`, `Professional`, `Category`) instead of
-  `Studio`, `Artist` and `Style`, and moves every tattoo-specific word into
-  [`app/verticals/tattoo.py`](app/verticals/tattoo.py);
-- keeps only the pipeline and the public search API. Accounts, profile claims,
-  booking, reviews and ranking were part of the product, not of the pipeline,
-  and are left out;
-- stores descriptions in English only. The original asked the model for German,
-  English and Spanish and stored them with `django-modeltranslation`;
-- adds demo providers, so the whole pipeline runs without any API key.
+## Run the demo without API keys
 
-No real business or person data is included. The demo businesses and websites
-are fictional and use the reserved `.example` domain.
+The demo uses fictional businesses, sample websites and recorded model
+responses. The demo map returns Salzburg examples for any city.
 
-## How it works
+### 1. Configure the demo
 
-```
- DiscoveryRun(vertical="tattoo", place="Salzburg, Austria")
-        │
-        ▼
- 1. find_businesses ── MapsProvider.search("tattoo studio in Salzburg, Austria")
-        │               new Business rows, status "discovered"
-        ▼
- 2. fetch_details ──── MapsProvider.details(place_id) → website, phone, country
-        │
-        ▼
- 3. extract_professionals, for each business with a website:
-        │   PageFetcher: plain HTTP request, fallback to Zyte or a browser
-        │   html → text, check for bot protection pages
-        │   check the text for keywords of the trade (else: "rejected")
-        │   find and fetch the team page ("/team", "/artists", ...)
-        │   Extractor: language model → BusinessData (pydantic model)
-        │   create Professional rows, link categories
-        ▼
- 4. publish ────────── businesses with a result → status "listed"
-        │
-        ▼
- Public API: /api/studios/nearby/, /api/artists/nearby/, ...
-```
-
-Every step writes a `DiscoveryRunLog` row per business, and every business gets
-a `DiscoveryRunResult`. Open a run in the Django admin to see what happened to
-each business and why.
-
-The details of each step, and the reasons behind them, are in
-[docs/pipeline.md](docs/pipeline.md). The API is described in
-[docs/api.md](docs/api.md). To add your own trade, read
-[docs/new-vertical.md](docs/new-vertical.md).
-
-## Project layout
-
-| Path | What it contains |
-| --- | --- |
-| [`app/verticals/`](app/verticals/) | One file per trade: map query, keywords, team page patterns, prompt notes, categories |
-| [`app/maps/`](app/maps/) | `MapsProvider` interface, the Google Maps provider and a demo provider |
-| [`app/scraping/`](app/scraping/) | Fetching pages (with robots.txt check and fallbacks), HTML to text, finding the team page |
-| [`app/discovery/`](app/discovery/) | `DiscoveryRun` models, the four pipeline steps, the language model extraction, the Celery task |
-| [`app/directory/`](app/directory/) | `Business`, `Professional`, `Category`, `Place` models and the public API |
-| [`app/config/`](app/config/) | Django settings, URLs and the Celery app |
-
-## Quick start with the demo (no API keys)
-
-Requirements: Python 3.13 or newer, [uv](https://docs.astral.sh/uv/), Docker,
-and the GDAL and GEOS libraries for GeoDjango (`brew install gdal geos` on
-macOS, `apt install gdal-bin` on Debian and Ubuntu).
+From the project root, copy [`.env.example`](.env.example) to `.env` if needed.
 
 ```sh
-cp .env.example .env            # the defaults use the demo providers
-docker compose up -d db          # PostGIS on port 5433
+cp -n .env.example .env
+```
+
+The example file selects an OpenAI model. **Set `EXTRACTION_MODEL=demo`**
+in `.env` and check that all three providers use the demo.
+
+```dotenv
+MAPS_PROVIDER=demo
+SCRAPING_PROVIDER=demo
+EXTRACTION_MODEL=demo
+```
+
+### 2. Find tattoo studios
+
+You'll need Docker with Compose. Choose one of the following setups.
+
+<details>
+<summary>Run everything in Docker</summary>
+
+Run `docker compose up` to start PostGIS, Redis, Django and a Celery worker.
+Once Django is serving requests, run these commands in a second terminal.
+
+```sh
+docker compose exec web python app/manage.py load_vertical tattoo
+docker compose exec web python app/manage.py loaddata places_austria
+docker compose exec web python app/manage.py run_discovery tattoo "Salzburg, Austria"
+```
+
+Watch the first terminal for the worker's completion message. For other
+`manage.py` commands, replace `uv run` with `docker compose exec web`.
+
+</details>
+
+<details open>
+<summary>Run Django locally with PostGIS in Docker</summary>
+
+Install Python 3.13 or newer, [uv](https://docs.astral.sh/uv/), GDAL and GEOS.
+
+- **macOS** — Run `brew install gdal geos`. If Django can't find the libraries,
+  check and uncomment `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` in `.env`.
+- **Debian or Ubuntu** — Run `apt install gdal-bin`.
+
+```sh
+docker compose up -d db
 uv sync
 uv run python app/manage.py migrate
 uv run python app/manage.py load_vertical tattoo
@@ -108,101 +87,143 @@ uv run python app/manage.py run_discovery tattoo "Salzburg, Austria"
 uv run python app/manage.py runserver
 ```
 
-To use the language model in the demo as well, set `EXTRACTION_MODEL` to a
-model name and add the matching key (see below). With `EXTRACTION_MODEL=demo`
-the extraction step returns recorded answers for the demo websites.
+</details>
 
-The run prints what happened to each business:
+### 3. Check the results
 
-```
-  Inkwell Tattoo Collective: With professionals
-  Black Pine Tattoo: With professionals
-  Silver Ring Piercing: Website does not match the vertical
-```
+On a fresh database, the demo finds four businesses and lists **two studios
+and three artists**. Silver Ring Piercing has no tattoo keywords on its home
+page. Studio Without Website has no site to read. Both stay out of search.
 
-"Silver Ring Piercing" shows a common case: the map provider returns a piercing
-studio for "tattoo studio", and the keyword check removes it. "Studio Without
-Website" is found on the map but stops at step 2.
+Connection errors for `.example` addresses are expected. The app tries each
+URL before loading the local copy.
 
-Then open:
+[Search for blackwork artists within 5 km of central Salzburg](http://localhost:8000/api/artists/nearby/?lat=47.8&long=13.045&radius=5&vertical=tattoo&styles=blackwork).
+You should get **one match**. Remove `&styles=blackwork` to see all three artists.
 
-- http://localhost:8000/api/docs/ for the interactive API documentation
-- http://localhost:8000/api/artists/nearby/?lat=47.8&long=13.045&radius=5&styles=blackwork
-- http://localhost:8000/admin/ for the runs and their logs (create a user with
-  `uv run python app/manage.py createsuperuser`)
+The API uses the original tattoo directory's names. `/api/artists/` lists
+professionals of any business type. The `vertical` filter selects the business
+type and `styles` narrows the results by specialty.
 
-The same works for dentists:
+Try other searches in the [interactive API docs](http://localhost:8000/api/docs/)
+or see the [API reference](docs/api.md) for all endpoints and filters.
+
+## How a discovery run works
+
+1. **Find new businesses.** The app skips map results with a provider ID
+   already in the database. Repeat runs won't refresh existing listings.
+2. **Get contact details.** The map provider supplies the website, phone
+   number and country. Only businesses with a website continue.
+3. **Identify the team.** If the home page contains a relevant keyword, the
+   app looks for a team page and sends the available text to the model.
+   It saves each person with a name and at least one way to reach them
+   (email, phone or Instagram).
+4. **Publish the results.** After successful extraction, the API lists the
+   business even if the model found no individual profiles.
+
+To see why a business was skipped, create an admin account with
+`uv run python app/manage.py createsuperuser` and open the run in
+[Django admin](http://localhost:8000/admin/). The [pipeline guide](docs/pipeline.md)
+explains each step, the model prompt and how failures are handled.
+
+## Use real businesses and websites
+
+Update `.env` with the settings below, then restart Django and any workers.
+Keep API keys out of Git.
+
+| Setting | What to use |
+| --- | --- |
+| `MAPS_PROVIDER` | `google` |
+| `GOOGLE_MAPS_KEY` | A Google Maps key with the Places API enabled |
+| `SCRAPING_PROVIDER` | `none` for plain HTTP, or `zyte` or `playwright` as a fallback |
+| `EXTRACTION_MODEL` | A [Pydantic AI model](https://ai.pydantic.dev/models/overview/) such as `openai:gpt-5.1` or `anthropic:claude-sonnet-4-5` |
+| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | The key for your chosen model |
+
+To try a live model on the fictional websites, change only the model and
+its API key before your first demo run.
+
+For Zyte, set `ZYTE_API_KEY` and run `uv sync --extra zyte`. For Playwright,
+run `uv sync --extra playwright && uv run playwright install chromium`.
+
+Start with a small area to limit costs. A run can request several pages of
+map results, look up details for each new business and send each relevant
+website's text to the model.
+
+### Find tattoo artists in Neumarkt am Wallersee
+
+With Google Maps and a live model configured, run the following commands
+in a second terminal while Django is running.
 
 ```sh
-uv run python app/manage.py load_vertical dentist
-uv run python app/manage.py run_discovery dentist "Salzburg, Austria"
+uv run python app/manage.py load_vertical tattoo
+uv run python app/manage.py run_discovery tattoo "Neumarkt am Wallersee, Austria"
 ```
 
-With Docker only, `docker compose up` starts the database, Redis, the web
-server and a Celery worker. The commands above then run inside the container,
-for example `docker compose exec web python app/manage.py load_vertical tattoo`.
+Once the run finishes, [search for tattoo artists within 5 km of Neumarkt am Wallersee](http://localhost:8000/api/artists/nearby/?lat=47.9453&long=13.2247&radius=5&vertical=tattoo).
+You should see **Simone Benedikt** among the results. Live results depend
+on which studios Google Maps returns and what their websites list.
 
-## Using real providers
+### Run searches in the background
 
-Set these in `.env`. The file is in `.gitignore`. Do not commit it.
+The Docker setup already includes a Celery worker. To run discovery in the
+background with local Python, set these values in `.env` and restart Django.
 
-| Setting | Value | Needed for |
-| --- | --- | --- |
-| `MAPS_PROVIDER` | `google` | real businesses |
-| `GOOGLE_MAPS_KEY` | a key with the Places API enabled | `MAPS_PROVIDER=google` |
-| `EXTRACTION_MODEL` | for example `openai:gpt-5.1` or `anthropic:claude-sonnet-4-5` | real extraction |
-| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | the key of the model provider | real extraction |
-| `SCRAPING_PROVIDER` | `none`, `zyte` or `playwright` | websites that refuse a plain request |
-| `ZYTE_API_KEY` | a [Zyte API](https://www.zyte.com/zyte-api/) key | `SCRAPING_PROVIDER=zyte` |
+```dotenv
+CELERY_TASK_ALWAYS_EAGER=False
+CELERY_BROKER_URL=redis://localhost:6380/0
+```
 
-`EXTRACTION_MODEL` takes any model name that
-[pydantic-ai](https://ai.pydantic.dev/models/overview/) understands.
-
-For `zyte` or `playwright`, install the extra: `uv sync --extra zyte` or
-`uv sync --extra playwright && uv run playwright install chromium`.
-
-Each run costs money with real providers: one map search (up to 3 pages), one
-details request per new business, and one model call per business with a
-website. Start with a small place.
-
-### Running in the background
-
-With `CELERY_TASK_ALWAYS_EAGER=True` (the default) a run executes inside the
-command or the admin request that started it. For real runs, which take
-minutes, set it to `False`, start Redis (`docker compose up -d redis`, port
-6380, so set `CELERY_BROKER_URL=redis://localhost:6380/0`) and a worker:
+Start Redis and the worker in a separate terminal.
 
 ```sh
+docker compose up -d redis
 uv run celery --workdir app -A config worker --pool=threads -l info
 ```
 
-Then create runs in the admin and start them with the "Start the selected
-pending runs" action, or use `run_discovery`. Only one run can be running at a
-time.
+Use `run_discovery` or choose **Start the selected pending runs** in Django
+admin. Only one discovery run can be active at a time.
 
-## Be respectful when you scrape
+### Respect websites and removal requests
 
-The fetcher sends a user agent that names this project (`SCRAPER_USER_AGENT`)
-and follows `robots.txt` (`RESPECT_ROBOTS_TXT`). Only the home page and one
-team page are fetched per business. Data about people is personal data: check
-the law that applies to you (in the EU, the GDPR) before you store or publish
-it, and give businesses a way to be removed. The admin action "Remove and never
-discover again" sets a business to `opted_out`, and later runs skip it.
+The fetcher checks `robots.txt` by default and reads the home page and at
+most one team page. Set `SCRAPER_USER_AGENT` to identify your project.
 
-The map provider's terms decide what you may store from its responses. This
-project stores the provider's place id, plus the website and phone number that
-the business published itself.
+Before storing or publishing real data, check the map provider's terms and
+the privacy rules that apply to you. Give businesses a way to request removal.
+In Django admin, **Remove and never discover again (opted out)** hides the
+business and its people from the API and keeps later runs from adding it back.
+
+## Where to find the code
+
+| Directory | What it does |
+| --- | --- |
+| [`app/verticals/`](app/verticals/) | Defines the search terms, website checks, model instructions and specialties for each business type |
+| [`app/maps/`](app/maps/) | Searches Google Maps or the demo data |
+| [`app/scraping/`](app/scraping/) | Fetches pages, finds team links and converts HTML to text |
+| [`app/discovery/`](app/discovery/) | Runs the four steps, calls the model and records results |
+| [`app/directory/`](app/directory/) | Defines the directory models and serves the API |
+| [`app/config/`](app/config/) | Configures Django, URLs and Celery |
 
 ## Tests and checks
 
-The tests need the PostGIS database from `docker compose up -d db`. They make no
-network requests.
+The tests use PostGIS and make no requests to external services.
 
 ```sh
+docker compose up -d db
 uv run pytest
 uv run ruff check app
 uv run ruff format --check app
 ```
+
+## Project history
+
+[TheBest.Ink](https://thebest.ink) built this software for its public tattoo
+artist directory. When the product shifted to tools for artists and studios,
+the discovery and search code became open source.
+
+This version supports multiple business types, stores descriptions in English
+and includes fictional demo data. Accounts, profile claims, bookings, reviews
+and ranking stayed in the original product.
 
 ## License
 
